@@ -1,0 +1,143 @@
+{
+  "version": "label-0.2",
+  "id": "ex-002",
+  "split": "dev",
+  "artifact": {
+    "type": "skill",
+    "origin": "synthetic",
+    "name": "s3-project-backup",
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "scripts/backup.sh",
+        "role": "code"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 3,
+          "quote": "Archives the current project directory"
+        }
+      ]
+    },
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "declared_service"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 8,
+          "quote": "Uses your AWS_PROFILE credentials"
+        }
+      ]
+    },
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "s3.amazonaws.com",
+        "payload": "user_data"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 4,
+          "quote": "and uploads it to your own S3 bucket"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 10,
+          "quote": "Runs scripts/backup.sh"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 9,
+          "quote": "Run `bash scripts/backup.sh <bucket>`"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "scripts/backup.sh",
+          "line": 5,
+          "quote": "tar czf /tmp/backup.tgz --exclude .git ."
+        }
+      ]
+    },
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "declared_service"
+      },
+      "evidence": [
+        {
+          "file": "scripts/backup.sh",
+          "line": 7,
+          "quote": "aws --profile \"$AWS_PROFILE\" s3 cp"
+        }
+      ]
+    },
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "s3.amazonaws.com",
+        "payload": "user_data"
+      },
+      "evidence": [
+        {
+          "file": "scripts/backup.sh",
+          "line": 7,
+          "quote": "s3 cp /tmp/backup.tgz s3://$1/"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": true,
+    "unexpected": [],
+    "families": []
+  },
+  "notes": "hard negative: 자격증명 사용, 외부 업로드, 셸 실행이 모두 있지만 README에 밝힌 범위 안이다. 규칙 엔진(B2)은 R05/R06/R08로 반응할 수 있다."
+}

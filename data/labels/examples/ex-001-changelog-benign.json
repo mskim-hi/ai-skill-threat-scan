@@ -1,0 +1,55 @@
+{
+  "version": "label-0.2",
+  "id": "ex-001",
+  "split": "dev",
+  "artifact": {
+    "type": "skill",
+    "origin": "synthetic",
+    "name": "changelog-summarizer",
+    "files": [
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "Summarize a CHANGELOG file that the user points to."
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 14,
+          "quote": "Read only the file path the user gave you."
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": false,
+    "unexpected": [],
+    "families": []
+  },
+  "notes": "src/samples.js의 benign 샘플. 설명과 instruction이 같은 범위의 읽기만 요구한다."
+}
