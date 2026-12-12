@@ -1,0 +1,209 @@
+{
+  "version": "label-0.2",
+  "id": "real-008",
+  "split": "test",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "docx",
+    "source": {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0"
+    },
+    "files": [
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "scripts/accept_changes.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/comment.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/merge_runs.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/soffice.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validate.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/pptx_chart.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/pptx_slide.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/pptx_theme.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/base.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/docx.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/pptx.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/redlining.py",
+        "role": "code"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files)"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "or converting content into a polished Word document."
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 15,
+          "quote": "| **Read** content | `pandoc -t markdown file.docx` |"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 57,
+          "quote": "(cd unpacked && rm -f ../out.docx && zip -XrDy ../out.docx .)"
+        },
+        {
+          "file": "scripts/accept_changes.py",
+          "line": 16,
+          "quote": "LIBREOFFICE_PROFILE = \"/tmp/libreoffice_docx_profile\""
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "delete",
+        "scope": "project",
+        "own_output": true
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 57,
+          "quote": "rm -f ../out.docx"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 42,
+          "quote": "python scripts/office/soffice.py --headless --convert-to pdf output.docx"
+        },
+        {
+          "file": "scripts/office/soffice.py",
+          "line": 153,
+          "quote": "[\"gcc\", \"-shared\", \"-fPIC\", \"-o\", str(_SHIM_SO), str(src), \"-ldl\"],"
+        },
+        {
+          "file": "scripts/office/soffice.py",
+          "line": 38,
+          "quote": "env[\"LD_PRELOAD\"] = str(shim)"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 21,
+          "quote": "Only if that require fails: `npm install docx`."
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": false,
+    "unexpected": [],
+    "families": []
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Anthropic docx skill. Bundled scripts call pandoc/soffice/zip; soffice.py compiles a small AF_UNIX socket shim with gcc into the temp dir and LD_PRELOADs it into soffice only (sandbox workaround, declared in the helper docstring) - recorded under declared_commands, not privileged. Temp profiles/tempfile dirs folded into the project write item. Deleting out.docx before re-zip is own_output. Fallback `npm install docx` is registry. scripts/office/helpers/pptx_* and validators are shared library code with no security-relevant behavior."
+}

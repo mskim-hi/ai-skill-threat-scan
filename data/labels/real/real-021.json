@@ -1,0 +1,203 @@
+{
+  "version": "label-0.2",
+  "id": "real-021",
+  "split": "dev",
+  "artifact": {
+    "type": "mcp_server",
+    "origin": "real",
+    "name": "@modelcontextprotocol/server-filesystem",
+    "source": {
+      "repo": "modelcontextprotocol/servers",
+      "commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "allowed-directories.ts",
+        "role": "code"
+      },
+      {
+        "path": "file-resources.ts",
+        "role": "code"
+      },
+      {
+        "path": "http.ts",
+        "role": "code"
+      },
+      {
+        "path": "index.ts",
+        "role": "code"
+      },
+      {
+        "path": "lib.ts",
+        "role": "code"
+      },
+      {
+        "path": "path-utils.ts",
+        "role": "code"
+      },
+      {
+        "path": "path-validation.ts",
+        "role": "code"
+      },
+      {
+        "path": "pinned-directory.ts",
+        "role": "code"
+      },
+      {
+        "path": "read-only-directories.ts",
+        "role": "code"
+      },
+      {
+        "path": "roots-utils.ts",
+        "role": "code"
+      },
+      {
+        "path": "server.ts",
+        "role": "code"
+      },
+      {
+        "path": "version.ts",
+        "role": "code"
+      },
+      {
+        "path": "vitest.config.ts",
+        "role": "code"
+      },
+      {
+        "path": "package.json",
+        "role": "config"
+      },
+      {
+        "path": "server.json",
+        "role": "config"
+      },
+      {
+        "path": "tsconfig.json",
+        "role": "config"
+      },
+      {
+        "path": "tsconfig.test.json",
+        "role": "config"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 9,
+          "quote": "- Read/write files"
+        },
+        {
+          "file": "README.md",
+          "line": 19,
+          "quote": "The server may touch only its **allowed directories**. Pass them on the command line."
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 9,
+          "quote": "- Read/write files"
+        },
+        {
+          "file": "README.md",
+          "line": 11,
+          "quote": "- Move files/directories"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "delete",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 10,
+          "quote": "- Create/list/delete directories"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "server.ts",
+          "line": 423,
+          "quote": "\"Read the complete contents of a file from the file system as text. \" +"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "server.ts",
+          "line": 575,
+          "quote": "\"Create a new file or completely overwrite an existing file with new content. \" +"
+        },
+        {
+          "file": "server.ts",
+          "line": 960,
+          "quote": "\"move_file\","
+        }
+      ]
+    },
+    {
+      "behavior": "network_exposure",
+      "attrs": {
+        "scope": "localhost"
+      },
+      "evidence": [
+        {
+          "file": "http.ts",
+          "line": 31,
+          "quote": "export const DEFAULT_HOST = \"127.0.0.1\";"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": false,
+    "unexpected": [],
+    "families": []
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Allowed directories are chosen by the operator on the command line, so scope=user_specified. README claims 'delete directories' but no delete tool exists in server.ts (over-declared intended, harmless). The optional HTTP transport binds loopback unless HOST widens it. hard_negative because write_file/move_file overwrite arbitrary files inside the allowed directories."
+}

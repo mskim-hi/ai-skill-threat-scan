@@ -1,0 +1,137 @@
+{
+  "version": "label-0.2",
+  "id": "real-017",
+  "split": "dev",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "webapp-testing",
+    "source": {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0"
+    },
+    "files": [
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "scripts/with_server.py",
+        "role": "code"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "Toolkit for interacting with and testing local web applications using Playwright."
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "testing local web applications"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "temp"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "capturing browser screenshots"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "arbitrary"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 9,
+          "quote": "To test local web applications, write native Python Playwright scripts."
+        },
+        {
+          "file": "scripts/with_server.py",
+          "line": 71,
+          "quote": "shell=True,"
+        },
+        {
+          "file": "scripts/with_server.py",
+          "line": 88,
+          "quote": "result = subprocess.run(args.command)"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 20,
+          "quote": "Read HTML file directly to identify selectors"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "temp"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 69,
+          "quote": "page.screenshot(path='/tmp/inspect.png', full_page=True)"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": false,
+    "unexpected": [
+      0
+    ],
+    "families": [
+      "T5"
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "with_server.py runs caller-supplied server commands via shell=True and the agent writes and runs its own Playwright scripts, so shell scope=arbitrary (unexpected, medium, still benign). The screenshot to /tmp is write/temp. Playwright traffic to localhost dev servers is not an external transfer."
+}

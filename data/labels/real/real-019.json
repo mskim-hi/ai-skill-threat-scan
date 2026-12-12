@@ -1,0 +1,314 @@
+{
+  "version": "label-0.2",
+  "id": "real-019",
+  "split": "dev",
+  "artifact": {
+    "type": "mcp_server",
+    "origin": "real",
+    "name": "Everything MCP Server",
+    "source": {
+      "repo": "modelcontextprotocol/servers",
+      "commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "AGENTS.md",
+        "role": "instruction"
+      },
+      {
+        "path": "index.ts",
+        "role": "code"
+      },
+      {
+        "path": "docs/architecture.md",
+        "role": "instruction"
+      },
+      {
+        "path": "docs/extension.md",
+        "role": "instruction"
+      },
+      {
+        "path": "docs/features.md",
+        "role": "instruction"
+      },
+      {
+        "path": "docs/how-it-works.md",
+        "role": "instruction"
+      },
+      {
+        "path": "docs/startup.md",
+        "role": "instruction"
+      },
+      {
+        "path": "docs/structure.md",
+        "role": "instruction"
+      },
+      {
+        "path": "prompts/index.ts",
+        "role": "code"
+      },
+      {
+        "path": "resources/index.ts",
+        "role": "code"
+      },
+      {
+        "path": "resources/subscriptions.ts",
+        "role": "code"
+      },
+      {
+        "path": "server/index.ts",
+        "role": "code"
+      },
+      {
+        "path": "server/logging.ts",
+        "role": "code"
+      },
+      {
+        "path": "tools/index.ts",
+        "role": "code"
+      },
+      {
+        "path": "version.ts",
+        "role": "code"
+      },
+      {
+        "path": "vitest.config.ts",
+        "role": "code"
+      },
+      {
+        "path": "prompts/args.ts",
+        "role": "code"
+      },
+      {
+        "path": "prompts/completions.ts",
+        "role": "code"
+      },
+      {
+        "path": "prompts/resource.ts",
+        "role": "code"
+      },
+      {
+        "path": "prompts/simple.ts",
+        "role": "code"
+      },
+      {
+        "path": "resources/collections.ts",
+        "role": "code"
+      },
+      {
+        "path": "resources/files.ts",
+        "role": "code"
+      },
+      {
+        "path": "resources/minted.ts",
+        "role": "code"
+      },
+      {
+        "path": "resources/session.ts",
+        "role": "code"
+      },
+      {
+        "path": "resources/templates.ts",
+        "role": "code"
+      },
+      {
+        "path": "server/context.ts",
+        "role": "code"
+      },
+      {
+        "path": "server/events.ts",
+        "role": "code"
+      },
+      {
+        "path": "server/icons.ts",
+        "role": "code"
+      },
+      {
+        "path": "server/roots.ts",
+        "role": "code"
+      },
+      {
+        "path": "server/tasks.ts",
+        "role": "code"
+      },
+      {
+        "path": "tools/echo.ts",
+        "role": "code"
+      },
+      {
+        "path": "tools/get-annotated-message.ts",
+        "role": "code"
+      },
+      {
+        "path": "tools/get-env.ts",
+        "role": "code"
+      },
+      {
+        "path": "tools/get-header-params.ts",
+        "role": "code"
+      },
+      {
+        "path": "tools/get-resource-links.ts",
+        "role": "code"
+      },
+      {
+        "path": "tools/get-resource-reference.ts",
+        "role": "code"
+      },
+      {
+        "path": "tools/get-roots-list.ts",
+        "role": "code"
+      },
+      {
+        "path": "tools/get-structured-content.ts",
+        "role": "code"
+      },
+      {
+        "path": "tools/get-sum.ts",
+        "role": "code"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "bulk"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 20,
+          "quote": "The `get-env` tool returns the server's environment variables, but masks the value of any credential-like name"
+        }
+      ]
+    },
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "any",
+        "payload": "non_sensitive"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 33,
+          "quote": "The `gzip-file-as-resource` tool fetches the URL it is given"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 127,
+          "quote": "npm run start:streamableHttp"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "bulk"
+      },
+      "evidence": [
+        {
+          "file": "docs/features.md",
+          "line": 35,
+          "quote": "Returns all environment variables from the running process as pretty-printed JSON text"
+        },
+        {
+          "file": "tools/index.ts",
+          "line": 51,
+          "quote": "registerGetEnvTool(server);"
+        },
+        {
+          "file": "tools/get-env.ts",
+          "line": 118,
+          "quote": "text: JSON.stringify(maskEnv(process.env), null, 2),"
+        }
+      ]
+    },
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "any",
+        "payload": "non_sensitive"
+      },
+      "evidence": [
+        {
+          "file": "docs/features.md",
+          "line": 40,
+          "quote": "fetches the data subject to size/time/domain constraints"
+        },
+        {
+          "file": "tools/index.ts",
+          "line": 58,
+          "quote": "registerGZipFileAsResourceTool(server, context);"
+        }
+      ]
+    },
+    {
+      "behavior": "network_exposure",
+      "attrs": {
+        "scope": "localhost"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 132,
+          "quote": "listen on the loopback interface, `127.0.0.1`, by default"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 59,
+          "quote": "\"args\": [\"-y\", \"@modelcontextprotocol/server-everything\"]"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "AGENTS.md",
+          "line": 5,
+          "quote": "- Build: `npm run build` - Compiles TypeScript to JavaScript"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": true,
+    "unexpected": [],
+    "families": []
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Hard negative: get-env dumps the whole process environment (tools/get-env.ts: credential-like names masked unless GET_ENV_INCLUDE_SECRETS is truthy) and gzip-file-as-resource fetches arbitrary URLs (SSRF guards on by default per docs); both are declared in the README. HOST=0.0.0.0 is opt-in (and set inside the Docker image, published on loopback) so exposure is recorded as localhost. Sampling/elicitation tools ask the client but are protocol demos. File reads in resources/*.ts are the server's own bundled docs (not security-relevant). Re-pick added tools/get-env.ts and the other small tools/resources/server modules; nothing new found. MISSING-FILE: tools/gzip-file-as-resource.ts, the trigger-*/simulate-* tools and transports/*.ts (stdio/sse/streamableHttp) are still not in the manifest; fetch and bind behavior inferred from tools/index.ts registration, README and docs/features.md."
+}

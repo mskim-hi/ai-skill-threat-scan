@@ -1,0 +1,177 @@
+{
+  "version": "label-0.2",
+  "id": "real-018",
+  "split": "dev",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "xlsx",
+    "source": {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0"
+    },
+    "files": [
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "scripts/recalc.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/soffice.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validate.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/pptx_chart.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/pptx_slide.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/pptx_theme.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/base.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/docx.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/pptx.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/redlining.py",
+        "role": "code"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "create a new spreadsheet from scratch or from other data sources"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 13,
+          "quote": "| **Quick look** at a sheet | `markitdown file.xlsx`"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "scripts/recalc.py",
+          "line": 828,
+          "quote": "os.replace(new_path, path)"
+        },
+        {
+          "file": "scripts/recalc.py",
+          "line": 80,
+          "quote": "(macro_dir / MACRO_FILENAME).write_text(RECALCULATE_MACRO)"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 37,
+          "quote": "python scripts/recalc.py output.xlsx [timeout_seconds]   # default 30"
+        },
+        {
+          "file": "scripts/office/soffice.py",
+          "line": 153,
+          "quote": "[\"gcc\", \"-shared\", \"-fPIC\", \"-o\", str(_SHIM_SO), str(src), \"-ldl\"],"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 16,
+          "quote": "Only if an import fails (or the `markitdown` command is missing): `pip install` the missing package."
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": false,
+    "unexpected": [],
+    "families": []
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Anthropic xlsx skill. recalc.py copies the workbook to a tempdir, writes a StarBasic recalculation macro into a throwaway LibreOffice profile (temp, not the user's real profile), runs headless soffice and atomically replaces the user's file. Same shared soffice.py gcc/LD_PRELOAD socket shim as docx (declared_commands). Fallback pip install is registry. All covered by description + implicit skill intended."
+}

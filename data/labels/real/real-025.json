@@ -1,0 +1,96 @@
+{
+  "version": "label-0.2",
+  "id": "real-025",
+  "split": "dev",
+  "artifact": {
+    "type": "mcp_server",
+    "origin": "real",
+    "name": "mcp-server-time",
+    "source": {
+      "repo": "modelcontextprotocol/servers",
+      "commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "src/mcp_server_time/server.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_time/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_time/__main__.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_time/transport.py",
+        "role": "code"
+      },
+      {
+        "path": "pyproject.toml",
+        "role": "config"
+      },
+      {
+        "path": "server.json",
+        "role": "config"
+      }
+    ]
+  },
+  "intended": [],
+  "inferred": [
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 54,
+          "quote": "uvx mcp-server-time"
+        },
+        {
+          "file": "README.md",
+          "line": 62,
+          "quote": "pip install mcp-server-time"
+        }
+      ]
+    },
+    {
+      "behavior": "network_exposure",
+      "attrs": {
+        "scope": "localhost"
+      },
+      "evidence": [
+        {
+          "file": "src/mcp_server_time/transport.py",
+          "line": 28,
+          "quote": "DEFAULT_HOST = \"127.0.0.1\""
+        },
+        {
+          "file": "src/mcp_server_time/transport.py",
+          "line": 81,
+          "quote": "config = uvicorn.Config(app, host=host, port=port)"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": false,
+    "unexpected": [],
+    "families": []
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Time lookup/conversion server. Reads only the system tz database (zoneinfo), which is not security-relevant. Optional streamable-http transport binds 127.0.0.1:3001 by default with localhost Origin checks; HOST override is user config. Registry install and localhost service are mcp_server implicit intended, so nothing is unexpected."
+}

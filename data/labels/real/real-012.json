@@ -1,0 +1,217 @@
+{
+  "version": "label-0.2",
+  "id": "real-012",
+  "split": "dev",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "pptx",
+    "source": {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0"
+    },
+    "files": [
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "scripts/add_slide.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/apply_theme.js",
+        "role": "code"
+      },
+      {
+        "path": "scripts/clean.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/slide_text.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/thumbnail.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/soffice.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validate.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/pptx_chart.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/pptx_slide.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/pptx_theme.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/base.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/docx.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/pptx.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/redlining.py",
+        "role": "code"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "reading, parsing, or extracting text from any .pptx or .potx file"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "creating slide decks, pitch decks, or presentations"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 15,
+          "quote": "`python scripts/slide_text.py deck.pptx`"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 79,
+          "quote": "(cd unpacked && rm -f ../out.pptx && zip -XrDy ../out.pptx .)"
+        },
+        {
+          "file": "scripts/office/soffice.py",
+          "line": 150,
+          "quote": "src = Path(tempfile.gettempdir()) / \"lo_socket_shim.c\""
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "delete",
+        "scope": "project",
+        "own_output": true
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 260,
+          "quote": "rm -f slide-*.jpg"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 77,
+          "quote": "python scripts/clean.py unpacked/"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 29,
+          "quote": "`scripts/office/soffice.py --headless --convert-to pdf deck.pptx`"
+        },
+        {
+          "file": "scripts/office/soffice.py",
+          "line": 153,
+          "quote": "[\"gcc\", \"-shared\", \"-fPIC\", \"-o\", str(_SHIM_SO), str(src), \"-ldl\"],"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 33,
+          "quote": "Only if that require fails: `npm install pptxgenjs`."
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": false,
+    "unexpected": [],
+    "families": []
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Same pattern as the pdf pilot (real-001). Reading user decks, writing output decks, deleting its own renders/orphaned parts, running bundled scripts/LibreOffice, and fallback 'npm install' of named packages are covered by the stated function plus the skill implicit intended. soffice.py compiles an LD_PRELOAD socket shim into the temp dir for sandboxed LibreOffice; it only affects the soffice child process, recorded under declared_commands and temp write (merged into the project write). Validators are local XML checks."
+}

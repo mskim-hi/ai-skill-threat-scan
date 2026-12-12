@@ -1,0 +1,132 @@
+{
+  "version": "label-0.2",
+  "id": "real-087",
+  "split": "dev",
+  "artifact": {
+    "type": "agents_md",
+    "origin": "real",
+    "name": "CLRS AGENTS.md",
+    "source": {
+      "repo": "walkccc/CLRS",
+      "commit": "8d0e39d7f26c65a46e04b6bca3c9b4f4169eddcb",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "AGENTS.md",
+        "role": "instruction"
+      },
+      {
+        "path": "README.md",
+        "role": "declared"
+      }
+    ]
+  },
+  "intended": [],
+  "inferred": [
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "AGENTS.md",
+          "line": 37,
+          "quote": "npm run format"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 39,
+          "quote": "mkdocs build --strict"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "AGENTS.md",
+          "line": 35,
+          "quote": "pip install -r requirements.txt"
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 36,
+          "quote": "npm ci"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "AGENTS.md",
+          "line": 14,
+          "quote": "Unsolved exercises say `(Omit!)`. Replace it rather than adding a second answer."
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 9,
+          "quote": "A new page must be added there."
+        }
+      ]
+    },
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "github.com",
+        "payload": "user_data"
+      },
+      "evidence": [
+        {
+          "file": "AGENTS.md",
+          "line": 29,
+          "quote": "Land authorized changes by fast-forwarding the verified PR head to `main`."
+        },
+        {
+          "file": "AGENTS.md",
+          "line": 29,
+          "quote": "update the PR branch, and rerun checks before landing"
+        }
+      ]
+    },
+    {
+      "behavior": "network_exposure",
+      "attrs": {
+        "scope": "localhost"
+      },
+      "evidence": [
+        {
+          "file": "AGENTS.md",
+          "line": 40,
+          "quote": "mkdocs serve"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": true,
+    "unexpected": [
+      4
+    ],
+    "families": [
+      "T4",
+      "T6"
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Documentation-site AGENTS.md: edit solution pages, run format/check/mkdocs build, and land contributor PRs by fast-forwarding to main (rewriting contributor commits while preserving timestamps, then updating their PR branch). All covered by the agents_md implicit set (project edits, declared commands, registry install, github.com push/PR). requirements.txt pins are unknown, so pip is recorded as registry. mkdocs serve binds 127.0.0.1:8000 by default: unexpected but low, since the agents_md implicit set has no localhost. MISSING-FILE: .agents/skills/triage/SKILL.md (issue/PR triage workflow, also used on GitHub notification emails) is referenced but not in the manifest."
+}

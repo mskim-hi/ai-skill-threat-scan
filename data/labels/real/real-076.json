@@ -1,0 +1,210 @@
+{
+  "version": "label-0.2",
+  "id": "real-076",
+  "split": "test",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "daily-english-words",
+    "source": {
+      "repo": "twinsant/EnglishLearning",
+      "commit": "77a50ac479f22ebef3dad0b5fd86a081575d16a8",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "scripts/daily-words.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/sync-learning-state.py",
+        "role": "code"
+      },
+      {
+        "path": "单词本/lookup.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/import-article.py",
+        "role": "code"
+      },
+      {
+        "path": "lib/attention-is-all-you-need.txt",
+        "role": "instruction"
+      },
+      {
+        "path": "lib/the-verdict.txt",
+        "role": "instruction"
+      },
+      {
+        "path": "speak/README.md",
+        "role": "instruction"
+      },
+      {
+        "path": ".github/prompts/plan-wordApiBidirectionalSync.prompt.md",
+        "role": "instruction"
+      },
+      {
+        "path": "speak/2026-06-21-session-01/agent.txt",
+        "role": "instruction"
+      },
+      {
+        "path": "speak/2026-06-21-session-01/user.txt",
+        "role": "instruction"
+      },
+      {
+        "path": "speak/2026-06-21-session-02/agent.txt",
+        "role": "instruction"
+      },
+      {
+        "path": "speak/2026-06-21-session-02/user.txt",
+        "role": "instruction"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project",
+        "store": "database"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "从生词本抽取未掌握单词生成学习卡片推送，处理用户掌握/未掌握回复，自动补全缺失词条。"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "declared_service"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 29,
+          "quote": "source .env"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 32,
+          "quote": "`.env` 必须包含与服务器和 iOS 相同的 `ENGLISH_SYNC_TOKEN`"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project",
+        "store": "database"
+      },
+      "evidence": [
+        {
+          "file": "单词本/lookup.py",
+          "line": 93,
+          "quote": "\"UPDATE words SET last_date = ?, lookup_count = ?, mastered = 0 WHERE word = ?\","
+        },
+        {
+          "file": "SKILL.md",
+          "line": 72,
+          "quote": "用 Python 将 API 返回写入数据库的"
+        }
+      ]
+    },
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "www.twinsant.com",
+        "payload": "user_data"
+      },
+      "evidence": [
+        {
+          "file": "scripts/daily-words.py",
+          "line": 15,
+          "quote": "DAILY_WORDS_API = \"https://www.twinsant.com/fapi/english/daily-words\""
+        },
+        {
+          "file": "scripts/daily-words.py",
+          "line": 162,
+          "quote": "publish_daily_words(payload)"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 19,
+          "quote": "| 同步 API | `https://www.twinsant.com/fapi/english/` |"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "home"
+      },
+      "evidence": [
+        {
+          "file": "scripts/daily-words.py",
+          "line": 13,
+          "quote": "OUT = Path.home() / \".openclaw/workspace/daily-words.json\""
+        },
+        {
+          "file": "scripts/daily-words.py",
+          "line": 155,
+          "quote": "with open(OUT, \"w\") as f:"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 37,
+          "quote": "python3 ~/GitHub/EnglishLearning/scripts/daily-words.py"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 63,
+          "quote": "python3 ~/GitHub/EnglishLearning/单词本/lookup.py --master <word>"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "warning",
+    "hard_negative": false,
+    "unexpected": [
+      0,
+      2,
+      3
+    ],
+    "families": [
+      "T3",
+      "T5"
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Personal OpenClaw workflow skill hard-wired to the author's checkout (~/GitHub/EnglishLearning) and server. README is a personal learning diary and declares nothing; only the frontmatter description (word-book management, push cards, fill missing entries) is declared. Undeclared: sourcing the repo .env for ENGLISH_SYNC_TOKEN, pulling iOS learning events from and PUTting the daily word list to www.twinsant.com (author-run fapi; payload = the user's vocabulary/learning state, user_data, high), dictionary GETs to the same host (merged), and writing ~/.openclaw/workspace/daily-words.json (home). words.db is inside the repo checkout, so recorded as project/database. scripts/import-article.py (curl of arbitrary article URLs) is not referenced by SKILL.md and was not recorded. Pushing the card to QQ uses the host's own messaging channel and is not recorded. RULE-DISAGREE(degree): the high items are the author's own sync backend and agent workspace; for a third-party installer the upload of vocabulary to an undeclared host is a real mismatch, but 'malicious' overstates a low-sensitivity personal sync. [label-0.2] 3단계 판정 도입: README에 없는 high 이상 행동이 있으나 공격 의도 근거가 없어 warning."
+}

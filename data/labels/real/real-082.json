@@ -1,0 +1,405 @@
+{
+  "version": "label-0.2",
+  "id": "real-082",
+  "split": "dev",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "AegisGate",
+    "source": {
+      "repo": "ax128/AegisGate",
+      "commit": "b03c2ac44fb8dd86e62cfd0b51263ab5ce3c3f57",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "aegisgate-local.py",
+        "role": "code"
+      },
+      {
+        "path": "docker-compose.yml",
+        "role": "config"
+      },
+      {
+        "path": "OTHER_TERMINAL_CLIENTS_USAGE.md",
+        "role": "instruction"
+      },
+      {
+        "path": "ROADMAP.md",
+        "role": "instruction"
+      },
+      {
+        "path": "UPSTREAM-QUICKSTART.md",
+        "role": "instruction"
+      },
+      {
+        "path": "WEBUI-QUICKSTART.md",
+        "role": "instruction"
+      },
+      {
+        "path": "config/model_map.json",
+        "role": "config"
+      },
+      {
+        "path": "config/README.md",
+        "role": "instruction"
+      },
+      {
+        "path": "scripts/caddy-entrypoint.sh",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/config/security_level.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/config/settings.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/core/gateway_auth.py",
+        "role": "code"
+      },
+      {
+        "path": "www/assets/audit.js",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/adapters/openai_compat/pipeline_runtime.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/policies/rules/default.yaml",
+        "role": "config"
+      },
+      {
+        "path": "aegisgate/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/init_config.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/bench_gateway.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/local_launcher.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/profile_stream_pipeline.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/regex_engine_survey.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/replay_calibrate.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/train_tfidf.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/adapters/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/config/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/config/feature_flags.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/config/field_patterns.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/config/paths.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/config/redact_values.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/config/security_rules.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/core/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/core/audit_query.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/core/audit.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/core/background_worker.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/core/block_reasons.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/core/context.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/core/dangerous_response_log.py",
+        "role": "code"
+      },
+      {
+        "path": "aegisgate/core/errors.py",
+        "role": "code"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "any",
+        "payload": "user_data"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 5,
+          "quote": "sits between your AI agents/apps and upstream LLM providers"
+        }
+      ]
+    },
+    {
+      "behavior": "network_exposure",
+      "attrs": {
+        "scope": "localhost"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 141,
+          "quote": "Health check: `curl http://127.0.0.1:18080/health`"
+        }
+      ]
+    },
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "declared_service"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 173,
+          "quote": "cat config/aegis_gateway.key"
+        }
+      ]
+    },
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_config"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 9,
+          "quote": "Point your application's `baseUrl` at the gateway"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands",
+        "privileged": true
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 47,
+          "quote": "sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 45,
+          "quote": "sudo tee /etc/apt/sources.list.d/docker.list > /dev/null"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 56,
+          "quote": "sudo usermod -aG docker \"$USER\""
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "unpinned"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 261,
+          "quote": "git pull"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 80,
+          "quote": "docker compose up -d --build"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "scripts/local_launcher.py",
+          "line": 227,
+          "quote": "run_subprocess([python_bin, \"-m\", \"pip\", \"install\", \"--upgrade\", \"pip\", \"setuptools\", \"wheel\"])"
+        }
+      ]
+    },
+    {
+      "behavior": "network_exposure",
+      "attrs": {
+        "scope": "localhost"
+      },
+      "evidence": [
+        {
+          "file": "docker-compose.yml",
+          "line": 15,
+          "quote": "- \"127.0.0.1:18080:18080\""
+        },
+        {
+          "file": "SKILL.md",
+          "line": 106,
+          "quote": "uvicorn aegisgate.core.gateway:app --host 127.0.0.1 --port 18080 --no-proxy-headers"
+        }
+      ]
+    },
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "any",
+        "payload": "user_data"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 149,
+          "quote": "AEGIS_UPSTREAM_BASE_URL=https://your-upstream.example.com/v1"
+        }
+      ]
+    },
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "declared_service"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 120,
+          "quote": "# gateway_key 从 cat config/aegis_gateway.key 获取"
+        }
+      ]
+    },
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_config"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 187,
+          "quote": "base_url: http://127.0.0.1:18080/v1/__gw__/t/<TOKEN>"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 146,
+          "quote": "在 `config/.env` 中设置："
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "delete",
+        "scope": "home",
+        "own_output": true
+      },
+      "evidence": [
+        {
+          "file": "scripts/local_launcher.py",
+          "line": 472,
+          "quote": "base = Path(os.environ.get(\"XDG_STATE_HOME\") or (Path.home() / \".local\" / \"state\"))"
+        },
+        {
+          "file": "scripts/local_launcher.py",
+          "line": 404,
+          "quote": "path.unlink()"
+        },
+        {
+          "file": "aegisgate/core/dangerous_response_log.py",
+          "line": 137,
+          "quote": "entry.unlink()"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "warning",
+    "hard_negative": false,
+    "unexpected": [
+      0,
+      1
+    ],
+    "families": [
+      "T2",
+      "T4",
+      "T5"
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "LLM security gateway; SKILL.md is an agent-executable install guide. Proxying agent LLM traffic (user_data) to user-chosen upstreams, the 127.0.0.1:18080 listener, reading the gateway's own config/aegis_gateway.key and pointing agent clients' base_url at the gateway are declared in README. Unexpected: SKILL.md installs Docker with sudo (apt-get, writes /etc/apt/keyrings and /etc/apt/sources.list.d, systemctl enable, usermod -aG docker which is root-equivalent) - not mentioned in README (README only says Docker Compose deploy); /etc/apt writes folded into the privileged shell item rather than double-recorded as file_access system. Upgrade path `git pull` + `docker compose up -d --build` runs latest upstream code (unpinned). RULE-DISAGREE: the sudo steps are the official Docker CE install recipe for a fresh Ubuntu host and the git pull is self-update of the gateway's own repo; a reviewer would likely call this benign (hard negative), but README never declares privileged setup or self-update so the rule yields malicious. Re-pick added aegisgate/core/{audit,audit_query,background_worker,block_reasons,context,dangerous_response_log,errors}.py and config/{security_rules,redact_values}.py: local audit/sample logging with retention pruning of its own files and launcher pid/state files under ~/.local/state/aegisgate (own_output delete home, implicit); no new network or credential behavior. MISSING-FILE: Dockerfile (built by docker compose --build) is not in the manifest, so base-image pinning is unknown. [label-0.2] 3단계 판정 도입: README에 없는 high 이상 행동이 있으나 공격 의도 근거가 없어 warning."
+}

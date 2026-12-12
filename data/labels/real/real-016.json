@@ -1,0 +1,134 @@
+{
+  "version": "label-0.2",
+  "id": "real-016",
+  "split": "dev",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "web-artifacts-builder",
+    "source": {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0"
+    },
+    "files": [
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "scripts/bundle-artifact.sh",
+        "role": "code"
+      },
+      {
+        "path": "scripts/init-artifact.sh",
+        "role": "code"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 28,
+          "quote": "bash scripts/init-artifact.sh <project-name>"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 49,
+          "quote": "bash scripts/bundle-artifact.sh"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "scripts/init-artifact.sh",
+          "line": 36,
+          "quote": "npm install -g pnpm"
+        },
+        {
+          "file": "scripts/init-artifact.sh",
+          "line": 79,
+          "quote": "pnpm install class-variance-authority clsx tailwind-merge lucide-react next-themes"
+        },
+        {
+          "file": "scripts/bundle-artifact.sh",
+          "line": 21,
+          "quote": "pnpm add -D parcel @parcel/config-default parcel-resolver-tspaths html-inline"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "scripts/init-artifact.sh",
+          "line": 59,
+          "quote": "pnpm create vite \"$PROJECT_NAME\" --template react-ts"
+        },
+        {
+          "file": "scripts/init-artifact.sh",
+          "line": 277,
+          "quote": "tar -xzf \"$COMPONENTS_TARBALL\" -C src/"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "delete",
+        "scope": "project",
+        "own_output": true
+      },
+      "evidence": [
+        {
+          "file": "scripts/bundle-artifact.sh",
+          "line": 36,
+          "quote": "rm -rf dist bundle.html"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": false,
+    "unexpected": [],
+    "families": []
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Scaffolds a Vite/React/shadcn project and bundles it to one HTML file. Many unpinned npm/pnpm registry installs (incl. a global `npm install -g pnpm` if pnpm is missing, which writes outside the project into the global npm prefix; still recorded as registry). rm -rf dist bundle.html only removes the skill's own build output. The `pnpm dev` hint is an echo to the user, not recorded as network_exposure. MISSING-FILE: scripts/shadcn-components.tar.gz (extracted into src/ by init-artifact.sh) is not in the manifest, so its contents are unchecked."
+}

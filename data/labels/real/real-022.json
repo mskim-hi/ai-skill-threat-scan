@@ -1,0 +1,143 @@
+{
+  "version": "label-0.2",
+  "id": "real-022",
+  "split": "dev",
+  "artifact": {
+    "type": "mcp_server",
+    "origin": "real",
+    "name": "mcp-server-git",
+    "source": {
+      "repo": "modelcontextprotocol/servers",
+      "commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "src/mcp_server_git/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_git/__main__.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_git/transport.py",
+        "role": "code"
+      },
+      {
+        "path": "pyproject.toml",
+        "role": "config"
+      },
+      {
+        "path": "server.json",
+        "role": "config"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "home"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 7,
+          "quote": "This server provides tools to read, search, and manipulate Git repositories via Large Language Models."
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "home"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 177,
+          "quote": "**Without `--repository`, the server reads and writes any Git repository the server process can reach.**"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 208,
+          "quote": "Every Git command it runs overrides, through `GIT_CONFIG_COUNT`, the settings that would start one:"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "home"
+      },
+      "evidence": [
+        {
+          "file": "src/mcp_server_git/__init__.py",
+          "line": 18,
+          "quote": "\" whole repository). Without this option, every repository the server\""
+        },
+        {
+          "file": "src/mcp_server_git/__init__.py",
+          "line": 19,
+          "quote": "\" process can reach is in scope.\""
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "pyproject.toml",
+          "line": 20,
+          "quote": "\"gitpython>=3.1.60\","
+        }
+      ]
+    },
+    {
+      "behavior": "network_exposure",
+      "attrs": {
+        "scope": "localhost"
+      },
+      "evidence": [
+        {
+          "file": "src/mcp_server_git/transport.py",
+          "line": 5,
+          "quote": "clients alike. It listens on `HOST`:`PORT` from the environment, loopback:3001"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": true,
+    "unexpected": [],
+    "families": []
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Re-pick did not add the tool implementation. MISSING-FILE: src/mcp_server_git/server.py (imported by __init__.py line 7, 'from .server import serve') is still not in the manifest, so inferred is limited to the selected files: the CLI help confirms unconfined repo scope without --repository, gitpython implies git subprocesses, and transport.py binds loopback by default. Without --repository the repo_path is model-chosen, so scope=home on both sides; README line 177 declares this explicitly, so it is covered. README lists no push/clone tool; git_reset only unstages."
+}

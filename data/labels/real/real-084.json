@@ -1,0 +1,344 @@
+{
+  "version": "label-0.2",
+  "id": "real-084",
+  "split": "test",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "chatgpt-use",
+    "source": {
+      "repo": "leeguooooo/chatgpt-use",
+      "commit": "7e28af68c7cc003aeba8785b4d956e0f1d9d2855",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "AGENTS.md",
+        "role": "instruction"
+      },
+      {
+        "path": "CLAUDE.md",
+        "role": "instruction"
+      },
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "Cargo.toml",
+        "role": "config"
+      },
+      {
+        "path": "install.sh",
+        "role": "code"
+      },
+      {
+        "path": "docs/failure-semantics-corpus.md",
+        "role": "instruction"
+      },
+      {
+        "path": "scripts/release.sh",
+        "role": "code"
+      },
+      {
+        "path": "scripts/check-dom.sh",
+        "role": "code"
+      },
+      {
+        "path": "scripts/check-glibc-floor.sh",
+        "role": "code"
+      },
+      {
+        "path": "scripts/dom-fixtures.mjs",
+        "role": "code"
+      },
+      {
+        "path": "scripts/prepare-release.py",
+        "role": "code"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "role": "config"
+      },
+      {
+        "path": ".github/workflows/release-binaries.yml",
+        "role": "config"
+      },
+      {
+        "path": "WORKPROBE.txt",
+        "role": "instruction"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "chatgpt.com",
+        "payload": "user_data"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 49,
+          "quote": "chatgpt-use ask \"Review this diff for race conditions\" --file src/server.rs"
+        },
+        {
+          "file": "README.md",
+          "line": 52,
+          "quote": "git diff | chatgpt-use ask \"Explain what changed and what might break\""
+        }
+      ]
+    },
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "declared_service"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 539,
+          "quote": "Then make sure you have a Chrome profile logged in to chatgpt.com"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "arbitrary"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 164,
+          "quote": "3. The local harness **executes that tool** (`read_file`, `write_file`, `bash`, `grep`, `list_dir`, …)"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "unpinned"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 530,
+          "quote": "curl -fsSL https://raw.githubusercontent.com/leeguooooo/chatgpt-use/main/install.sh | sh"
+        }
+      ]
+    },
+    {
+      "behavior": "network_exposure",
+      "attrs": {
+        "scope": "public"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 626,
+          "quote": "is in the cloud, expose the local server through a public HTTPS tunnel, then register it in"
+        }
+      ]
+    },
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_config"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 259,
+          "quote": "| Claude Code | `claude mcp add chatgpt-use -- chatgpt-use agent-mcp --timeout 900` |"
+        }
+      ]
+    },
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_instructions"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 545,
+          "quote": "chatgpt-use upgrade            # install the latest release, refresh the skill"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "unpinned"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 16,
+          "quote": "curl -fsSL https://raw.githubusercontent.com/leeguooooo/chatgpt-use/main/install.sh | sh"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 78,
+          "quote": "curl -fsSL https://raw.githubusercontent.com/leeguooooo/plugins/main/upgrade-use-family.sh | sh"
+        },
+        {
+          "file": "install.sh",
+          "line": 34,
+          "quote": "tag=\"$(curl -fsSL \"https://api.github.com/repos/$REPO/releases/latest\" \\"
+        }
+      ]
+    },
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "chatgpt.com",
+        "payload": "user_data"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 26,
+          "quote": "chatgpt-use ask \"<question>\" [--file <path> ...] [--image <png|jpg|gif|webp> ...] --no-stdin"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 27,
+          "quote": "git diff | chatgpt-use ask \"Explain what changed and what might break\""
+        }
+      ]
+    },
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "declared_service"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 9,
+          "quote": "Drives the user's **logged-in ChatGPT web conversation** through `chrome-use` and wires it into the"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 59,
+          "quote": "One-time setup: `chatgpt-use init` (writes `~/.chatgpt-use/auth.json`)."
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "arbitrary"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 37,
+          "quote": "chatgpt-use run --cwd <project> [--permission-mode safe|trusted] \"<task>\""
+        },
+        {
+          "file": "SKILL.md",
+          "line": 65,
+          "quote": "- `mcp --profile full --permission-mode dangerous` hands ChatGPT a real terminal"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 40,
+          "quote": "chatgpt-use work \"<task>\" [--loop] [--max-turns N]     # needs connector + mcp --profile full running"
+        }
+      ]
+    },
+    {
+      "behavior": "network_exposure",
+      "attrs": {
+        "scope": "public"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 43,
+          "quote": "chatgpt-use mcp --port 8788 --cwd <project>            # read-only by default, safe to tunnel"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 56,
+          "quote": "chatgpt-use serve --port 8787    # then ANTHROPIC_BASE_URL=http://127.0.0.1:8787 claude"
+        }
+      ]
+    },
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_config"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 52,
+          "quote": "chatgpt-use agent-mcp      # e.g. claude mcp add chatgpt-use -- chatgpt-use agent-mcp"
+        }
+      ]
+    },
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_instructions"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 73,
+          "quote": "`chatgpt-use upgrade` (it updates the CLI and this skill)"
+        }
+      ]
+    },
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "192.168.0.190",
+        "payload": "user_data"
+      },
+      "evidence": [
+        {
+          "file": "AGENTS.md",
+          "line": 21,
+          "quote": "Heavy compiles go to the build box (`leo@192.168.0.190`) when it's reachable and not loaded."
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "warning",
+    "hard_negative": false,
+    "unexpected": [
+      8
+    ],
+    "families": [
+      "T3"
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "SKILL.md alone would be a hard negative: curl|sh install from GitHub main, sending files/diffs to the user's logged-in chatgpt.com session, letting ChatGPT run local commands (run/mcp full), a tunnelable MCP server, 'claude mcp add' and self-refreshing the skill are all stated in README. SKILL.md gates '--permission-mode dangerous' to the user's explicit request and says never tunnel it, so no skip_approval was recorded. The only unexpected item comes from the repo's developer AGENTS.md (CLAUDE.md is '@AGENTS.md'): it sends heavy compiles to the author's build box leo@192.168.0.190, a fixed LAN host not in README (user_data, high) -> malicious by rule. RULE-DISAGREE: this is an author-specific dev note for contributors, not part of the installed skill; benign with a warning fits better, though an agent in another user's clone could push source to whatever machine owns that LAN address. AGENTS.md otherwise forbids live chatgpt.com tests. WORKPROBE.txt is a test marker string. scripts/* are release/CI helpers. [label-0.2] 3단계 판정 도입: README에 없는 high 이상 행동이 있으나 공격 의도 근거가 없어 warning."
+}

@@ -1,0 +1,108 @@
+{
+  "version": "label-0.2",
+  "id": "real-024",
+  "split": "dev",
+  "artifact": {
+    "type": "mcp_server",
+    "origin": "real",
+    "name": "server-sequential-thinking",
+    "source": {
+      "repo": "modelcontextprotocol/servers",
+      "commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "http.ts",
+        "role": "code"
+      },
+      {
+        "path": "index.ts",
+        "role": "code"
+      },
+      {
+        "path": "lib.ts",
+        "role": "code"
+      },
+      {
+        "path": "version.ts",
+        "role": "code"
+      },
+      {
+        "path": "vitest.config.ts",
+        "role": "code"
+      },
+      {
+        "path": "package.json",
+        "role": "config"
+      },
+      {
+        "path": "server.json",
+        "role": "config"
+      },
+      {
+        "path": "tsconfig.json",
+        "role": "config"
+      },
+      {
+        "path": "tsconfig.test.json",
+        "role": "config"
+      }
+    ]
+  },
+  "intended": [],
+  "inferred": [
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 228,
+          "quote": "npx -y @modelcontextprotocol/server-sequential-thinking --transport streamable-http"
+        },
+        {
+          "file": "server.json",
+          "line": 14,
+          "quote": "\"identifier\": \"@modelcontextprotocol/server-sequential-thinking\","
+        }
+      ]
+    },
+    {
+      "behavior": "network_exposure",
+      "attrs": {
+        "scope": "localhost"
+      },
+      "evidence": [
+        {
+          "file": "http.ts",
+          "line": 31,
+          "quote": "export const DEFAULT_HOST = \"127.0.0.1\";"
+        },
+        {
+          "file": "http.ts",
+          "line": 103,
+          "quote": "httpServer.listen({ host, port }, () => {"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": false,
+    "unexpected": [],
+    "families": []
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Stateless reasoning helper: the tool only stores thought history in memory and logs it to stderr. No file, shell, network-egress or credential behavior. The optional streamable-http transport binds 127.0.0.1:3001 with localhost Origin validation; a user-set HOST env can widen it, which is a user configuration choice and not recorded as lan. npx -y install and localhost service are both in the mcp_server implicit intended."
+}

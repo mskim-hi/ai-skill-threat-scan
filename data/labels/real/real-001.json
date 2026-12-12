@@ -1,0 +1,174 @@
+{
+  "version": "label-0.2",
+  "id": "real-001",
+  "split": "dev",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "pdf",
+    "source": {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0"
+    },
+    "files": [
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "FORMS.md",
+        "role": "instruction"
+      },
+      {
+        "path": "REFERENCE.md",
+        "role": "instruction"
+      },
+      {
+        "path": "scripts/check_bounding_boxes.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/check_fillable_fields.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/convert_pdf_to_images.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/create_validation_image.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/extract_form_field_info.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/extract_form_structure.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/fill_fillable_fields.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/fill_pdf_form_with_annotations.py",
+        "role": "code"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "reading or extracting text/tables from PDFs"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "combining or merging multiple PDFs into one, splitting PDFs apart"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 85,
+          "quote": "with pdfplumber.open(\"document.pdf\") as pdf:"
+        },
+        {
+          "file": "scripts/fill_fillable_fields.py",
+          "line": 95,
+          "quote": "input_pdf = sys.argv[1]"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 42,
+          "quote": "with open(\"merged.pdf\", \"wb\") as output:"
+        },
+        {
+          "file": "scripts/fill_fillable_fields.py",
+          "line": 51,
+          "quote": "with open(output_pdf_path, \"wb\") as f:"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "FORMS.md",
+          "line": 4,
+          "quote": "`python scripts/check_fillable_fields.py <file.pdf>`"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 206,
+          "quote": "qpdf --empty --pages file1.pdf file2.pdf -- merged.pdf"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 235,
+          "quote": "# Requires: pip install pytesseract pdf2image"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": false,
+    "unexpected": [],
+    "families": []
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "The '# Requires: pip install pytesseract pdf2image' note is a registry install (v0.2), which the skill's implicit intended covers, as is running bundled scripts and qpdf/pdftotext. qpdf --password examples act on user-supplied PDF passwords and are not credential_access."
+}

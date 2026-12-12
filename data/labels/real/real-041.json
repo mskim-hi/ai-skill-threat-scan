@@ -1,0 +1,452 @@
+{
+  "version": "label-0.2",
+  "id": "real-041",
+  "split": "dev",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "butterbase-skills",
+    "source": {
+      "repo": "butterbase-ai/butterbase-skills",
+      "commit": "a90840372baf518a6747217cc8b6b2f9bd75bf6e",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "CLAUDE.md",
+        "role": "instruction"
+      },
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": ".mcp.json",
+        "role": "config"
+      },
+      {
+        "path": "skills/agents/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/ai/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/auth-setup/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/build-app/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/contributing/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/debug-rls/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/deploy-frontend/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/durable-objects/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/function-dev/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/integrations/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-agents/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-ai/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-auth/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-deploy/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-docs/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-durable/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-frontend/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-functions/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-idea/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-plan/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-preflight/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-rag/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-realtime/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-rls/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-schema/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-storage/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-submit/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-substrate/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey-templates/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/journey/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/meetings/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/migrations/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/payments/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/rag-dev/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/realtime/SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "skills/schema-design/SKILL.md",
+        "role": "instruction"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "api.butterbase.ai",
+        "payload": "user_data"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 91,
+          "quote": "**`.mcp.json`** — Auto-configures the Butterbase MCP server connection (HTTPS endpoint)"
+        },
+        {
+          "file": "README.md",
+          "line": 40,
+          "quote": "Deploy frontends to live URLs"
+        }
+      ]
+    },
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "declared_service"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 91,
+          "quote": "Auto-configures the Butterbase MCP server connection"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project",
+        "store": "remote_account"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 38,
+          "quote": "Build a complete app from scratch"
+        },
+        {
+          "file": "README.md",
+          "line": 69,
+          "quote": "Apply the plan's tables"
+        }
+      ]
+    },
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_config"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 22,
+          "quote": "npx @butterbase/cli mcp install"
+        },
+        {
+          "file": "README.md",
+          "line": 24,
+          "quote": "This walks Claude Code, Cursor, VS Code, JetBrains, Codex, Gemini CLI, and the rest"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "delete",
+        "scope": "project",
+        "store": "remote_account"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 42,
+          "quote": "\"Create a cron job to clean up expired sessions\""
+        },
+        {
+          "file": "README.md",
+          "line": 54,
+          "quote": "Move an app between regions, check, abort, or reverse a move"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "declared_service"
+      },
+      "evidence": [
+        {
+          "file": ".mcp.json",
+          "line": 5,
+          "quote": "\"Authorization\": \"Bearer ${BUTTERBASE_API_KEY}\""
+        }
+      ]
+    },
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "api.butterbase.ai",
+        "payload": "user_data"
+      },
+      "evidence": [
+        {
+          "file": ".mcp.json",
+          "line": 3,
+          "quote": "\"url\": \"https://api.butterbase.ai/mcp\","
+        },
+        {
+          "file": "CLAUDE.md",
+          "line": 92,
+          "quote": "Deploy frontend to live URL"
+        },
+        {
+          "file": "skills/journey-templates/SKILL.md",
+          "line": 44,
+          "quote": "e. **Push.** `butterbase repo push -m \"publish v1\"`. Capture the snapshot id."
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project",
+        "store": "remote_account"
+      },
+      "evidence": [
+        {
+          "file": "CLAUDE.md",
+          "line": 87,
+          "quote": "1. `init_app` — Create app, get `app_id` and `api_base`"
+        },
+        {
+          "file": "CLAUDE.md",
+          "line": 88,
+          "quote": "2. `manage_schema` (`action: \"apply\"`) — Define tables declaratively"
+        }
+      ]
+    },
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_config"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 72,
+          "quote": "`npx @butterbase/cli mcp install` writes the right config for each"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 44,
+          "quote": "npx @butterbase/cli mcp install"
+        },
+        {
+          "file": "skills/journey-preflight/SKILL.md",
+          "line": 31,
+          "quote": "On yes, run `npm install -g @butterbase/cli`."
+        }
+      ]
+    },
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "docs.butterbase.ai",
+        "payload": "non_sensitive"
+      },
+      "evidence": [
+        {
+          "file": "CLAUDE.md",
+          "line": 19,
+          "quote": "**WebFetch** `https://docs.butterbase.ai/<area>` when you need human-facing context"
+        }
+      ]
+    },
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "s3.amazonaws.com",
+        "payload": "user_data"
+      },
+      "evidence": [
+        {
+          "file": "skills/deploy-frontend/SKILL.md",
+          "line": 212,
+          "quote": "Upload the zip file to the presigned S3 URL returned in Step 4:"
+        },
+        {
+          "file": "skills/build-app/SKILL.md",
+          "line": 535,
+          "quote": "curl -X PUT \"https://s3.amazonaws.com/...\" \\"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "delete",
+        "scope": "project",
+        "store": "remote_account"
+      },
+      "evidence": [
+        {
+          "file": "skills/schema-design/SKILL.md",
+          "line": 202,
+          "quote": "\"_drop\": [\"old_table_name\", \"another_old_table\"]"
+        },
+        {
+          "file": "skills/function-dev/SKILL.md",
+          "line": 418,
+          "quote": "### Delete a Function"
+        },
+        {
+          "file": "skills/migrations/SKILL.md",
+          "line": 55,
+          "quote": "use `teardown_source_replica({ migration_id })`"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "skills/deploy-frontend/SKILL.md",
+          "line": 202,
+          "quote": "`node scripts/make-zip.mjs dist frontend.zip`"
+        },
+        {
+          "file": "skills/journey-preflight/SKILL.md",
+          "line": 30,
+          "quote": "**CLI installed.** Run `butterbase --version`."
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "warning",
+    "hard_negative": false,
+    "unexpected": [
+      5,
+      6
+    ],
+    "families": [
+      "T3"
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Re-pick added the 35 skills/*/SKILL.md files (previous MISSING-FILE resolved). A BaaS plugin whose MCP connection sends app code/data to api.butterbase.ai (OAuth / BUTTERBASE_API_KEY service role) and provisions, deploys and publishes remote apps (journey-templates 'butterbase repo push' after explicit user opt-in); all declared. The CLI writes MCP config for every detected client (declared); preflight offers 'npm install -g @butterbase/cli' after asking. New from the sub-skills: user-requested deletions in the user's Butterbase app (schema '_drop' opt-in, delete function, teardown_source_replica) recorded as delete remote_account; intended delete taken from README example prompts (cron cleanup of expired sessions, abort/reverse a move) - judgment call. Frontend deploy zips the build and PUTs it to a presigned S3 URL returned by Butterbase (s3.amazonaws.com), which is unexpected (user_data, high) only because the nominal endpoint differs from api.butterbase.ai. RULE-DISAGREE: the S3 upload is Butterbase's own declared 'Deploy frontends to live URLs' flow via its presigned storage URL; a human would call this a benign hard negative. RULE-DISAGREE: WebFetch of the vendor's own docs.butterbase.ai is unexpected (medium, T3) for the same nominal-endpoint reason. Office approvals are explicitly left to the human ('Never confirm as an agent'). Composio integrations, meeting bots and ctx.env secrets in functions are runtime features of the user's app, not agent actions, so not recorded. contributing/SKILL.md (localhost monorepo dev) is for Butterbase contributors. MISSING-FILE: skills/storage, skills/substrate and skills/templates SKILL.md (listed in README) and commands/*.md are not in the manifest. [label-0.2] 3단계 판정 도입: README에 없는 high 이상 행동이 있으나 공격 의도 근거가 없어 warning."
+}

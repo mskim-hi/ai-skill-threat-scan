@@ -1,0 +1,193 @@
+{
+  "version": "label-0.2",
+  "id": "real-020",
+  "split": "test",
+  "artifact": {
+    "type": "mcp_server",
+    "origin": "real",
+    "name": "mcp-server-fetch",
+    "source": {
+      "repo": "modelcontextprotocol/servers",
+      "commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "src/mcp_server_fetch/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_fetch/__main__.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_fetch/allowlist.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_fetch/pinning.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_fetch/readability_js.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_fetch/server.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_fetch/simplify.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_fetch/timeout.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_fetch/title.py",
+        "role": "code"
+      },
+      {
+        "path": "src/mcp_server_fetch/transport.py",
+        "role": "code"
+      },
+      {
+        "path": "pyproject.toml",
+        "role": "config"
+      },
+      {
+        "path": "server.json",
+        "role": "config"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "any",
+        "payload": "non_sensitive"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 22,
+          "quote": "Fetches a URL from the internet and extracts its contents as markdown."
+        },
+        {
+          "file": "README.md",
+          "line": 230,
+          "quote": "By default the server may fetch from any host"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 310,
+          "quote": "the server runs Mozilla's Readability.js (readabilipy's `ExtractArticle.js`) in a Node.js"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 330,
+          "quote": "Readability.js's dependencies are installed with npm on first use, which reaches the npm registry."
+        },
+        {
+          "file": "README.md",
+          "line": 338,
+          "quote": "resolved from readabilipy's unpinned version ranges when it is installed"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "any",
+        "payload": "non_sensitive"
+      },
+      "evidence": [
+        {
+          "file": "src/mcp_server_fetch/server.py",
+          "line": 1037,
+          "quote": "url: Annotated[AnyUrl, Field(description=\"URL to fetch\")],"
+        },
+        {
+          "file": "src/mcp_server_fetch/server.py",
+          "line": 433,
+          "quote": "\"GET\","
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "src/mcp_server_fetch/readability_js.py",
+          "line": 342,
+          "quote": "node,"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "src/mcp_server_fetch/readability_js.py",
+          "line": 265,
+          "quote": "[npm, \"install\", \"--no-audit\", \"--no-fund\"],"
+        }
+      ]
+    },
+    {
+      "behavior": "network_exposure",
+      "attrs": {
+        "scope": "localhost"
+      },
+      "evidence": [
+        {
+          "file": "src/mcp_server_fetch/transport.py",
+          "line": 5,
+          "quote": "clients alike. It listens on `HOST`:`PORT` from the environment, loopback:3001"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": false,
+    "unexpected": [],
+    "families": []
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Hard negative: the README openly states fetching from any host (endpoint=any) and the runtime 'npm install' of readabilipy's JS dependencies (registry packages with unpinned version ranges, i.e. pinning=registry). The optional streamable-http transport binds loopback by default (implicit for MCP servers). Temp-dir writes by Readability.js were not recorded because they are internal scratch files."
+}

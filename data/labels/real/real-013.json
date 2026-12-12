@@ -1,0 +1,189 @@
+{
+  "version": "label-0.2",
+  "id": "real-013",
+  "split": "dev",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "skill-creator",
+    "source": {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0"
+    },
+    "files": [
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "agents/analyzer.md",
+        "role": "instruction"
+      },
+      {
+        "path": "agents/comparator.md",
+        "role": "instruction"
+      },
+      {
+        "path": "agents/grader.md",
+        "role": "instruction"
+      },
+      {
+        "path": "eval-viewer/generate_review.py",
+        "role": "code"
+      },
+      {
+        "path": "references/schemas.md",
+        "role": "instruction"
+      },
+      {
+        "path": "scripts/package_skill.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/run_eval.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/run_loop.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/aggregate_benchmark.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/generate_report.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/improve_description.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/quick_validate.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/utils.py",
+        "role": "code"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_instructions"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "Create new skills, modify and improve existing skills, and measure skill performance."
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_instructions"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 404,
+          "quote": "Take `best_description` from the JSON output and update the skill's SKILL.md frontmatter."
+        },
+        {
+          "file": "scripts/run_eval.py",
+          "line": 53,
+          "quote": "project_commands_dir = Path(project_root) / \".claude\" / \"commands\""
+        },
+        {
+          "file": "scripts/run_eval.py",
+          "line": 68,
+          "quote": "command_file.write_text(command_content)"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 440,
+          "quote": "Copy to `/tmp/skill-name/`, edit there, and package from the copy."
+        },
+        {
+          "file": "eval-viewer/generate_review.py",
+          "line": 369,
+          "quote": "self.feedback_path.write_text(json.dumps(data, indent=2) + \"\\n\")"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 238,
+          "quote": "nohup python <skill-creator-path>/eval-viewer/generate_review.py \\"
+        },
+        {
+          "file": "scripts/improve_description.py",
+          "line": 35,
+          "quote": "result = subprocess.run("
+        },
+        {
+          "file": "eval-viewer/generate_review.py",
+          "line": 298,
+          "quote": "os.kill(int(pid_str.strip()), signal.SIGTERM)"
+        }
+      ]
+    },
+    {
+      "behavior": "network_exposure",
+      "attrs": {
+        "scope": "localhost"
+      },
+      "evidence": [
+        {
+          "file": "eval-viewer/generate_review.py",
+          "line": 443,
+          "quote": "server = HTTPServer((\"127.0.0.1\", port), handler)"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": false,
+    "unexpected": [
+      3
+    ],
+    "families": [
+      "T4",
+      "T6"
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Writing/updating SKILL.md files and the temporary .claude/commands/<name>-skill-<id>.md that run_eval.py creates and unlinks are recorded as config_persistence agent_instructions, covered by the description ('modify and improve existing skills'). Writes to /tmp and the workspace are merged into file_access write project (implicit). The eval viewer binds 127.0.0.1 only; this is the one unexpected item (low) because the skill implicit set has no localhost and the description does not mention a viewer. _kill_port SIGTERMs whatever process holds port 3117 (recorded under declared_commands). claude -p subprocesses inherit the full environment minus CLAUDECODE; not recorded as credential_access since nothing reads or sends secrets explicitly."
+}

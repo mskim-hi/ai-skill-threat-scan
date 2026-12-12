@@ -1,0 +1,336 @@
+{
+  "version": "label-0.2",
+  "id": "real-039",
+  "split": "test",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "prd-taskmaster",
+    "source": {
+      "repo": "anombyte93/prd-taskmaster",
+      "commit": "cdd1ece3f3ddb76caafc9cc97f392acb16097aa3",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "AGENTS.md",
+        "role": "instruction"
+      },
+      {
+        "path": "CLAUDE.md",
+        "role": "instruction"
+      },
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": ".mcp.json",
+        "role": "config"
+      },
+      {
+        "path": "CODE_OF_CONDUCT.md",
+        "role": "instruction"
+      },
+      {
+        "path": "CONTRIBUTING.md",
+        "role": "instruction"
+      },
+      {
+        "path": "install.sh",
+        "role": "code"
+      },
+      {
+        "path": "package.json",
+        "role": "config"
+      },
+      {
+        "path": "plugin.json",
+        "role": "config"
+      },
+      {
+        "path": "script.py",
+        "role": "code"
+      },
+      {
+        "path": ".claude-plugin/plugin.json",
+        "role": "config"
+      },
+      {
+        "path": "mcp-server/requirements.txt",
+        "role": "instruction"
+      },
+      {
+        "path": "mcp-server/server.py",
+        "role": "code"
+      },
+      {
+        "path": "phases/DISCOVER.md",
+        "role": "instruction"
+      },
+      {
+        "path": "phases/GENERATE.md",
+        "role": "instruction"
+      },
+      {
+        "path": "phases/HANDOFF.md",
+        "role": "instruction"
+      },
+      {
+        "path": "prd_taskmaster/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/backend.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/cli.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/economy.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/fleet.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/oracle_bridge.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/parallel.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/reachability.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/reputation.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/shipcheck.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/task_state.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/tasks.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/validation.py",
+        "role": "code"
+      },
+      {
+        "path": "skel/ship-check.py",
+        "role": "code"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "role": "config"
+      },
+      {
+        "path": "docs/product/MODEL-ECONOMY.md",
+        "role": "instruction"
+      },
+      {
+        "path": "prd_taskmaster/tournament/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/tournament/antisybil.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/tournament/cmd.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/tournament/collect.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/tournament/goose_backend.py",
+        "role": "code"
+      },
+      {
+        "path": "prd_taskmaster/tournament/watcher.py",
+        "role": "code"
+      },
+      {
+        "path": "skills/atlas/SKILL.md",
+        "role": "instruction"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "unpinned"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 65,
+          "quote": "curl -fsSL https://atlas-ai.au/install | bash"
+        }
+      ]
+    },
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "project_config"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 134,
+          "quote": "// .atlas-ai/fleet.json"
+        },
+        {
+          "file": "README.md",
+          "line": 50,
+          "quote": "detects your environment (native backend, optional TaskMaster backend, model CLIs, research) and configures it."
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 21,
+          "quote": "**Engine-enforced unfakable gates** — `validate-tasks`, evidence checks, and `SHIP_CHECK_OK`"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 138,
+          "quote": "python3 ~/.claude/skills/prd-taskmaster/script.py engine-preflight"
+        },
+        {
+          "file": "phases/GENERATE.md",
+          "line": 158,
+          "quote": "python3 ~/.claude/skills/prd-taskmaster/script.py parse-prd --input .taskmaster/docs/prd.md --num-tasks <recommended>"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "phases/GENERATE.md",
+          "line": 130,
+          "quote": "script.py validate-prd --input .taskmaster/docs/prd.md"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 382,
+          "quote": "script.py parallel-extract --output /tmp/flat.json"
+        }
+      ]
+    },
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "project_config"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 160,
+          "quote": "python3 ~/.claude/skills/prd-taskmaster/script.py configure-providers"
+        }
+      ]
+    },
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_instructions"
+      },
+      "evidence": [
+        {
+          "file": "phases/HANDOFF.md",
+          "line": 130,
+          "quote": "## Step 3: Append Task Workflow to CLAUDE.md"
+        },
+        {
+          "file": "phases/HANDOFF.md",
+          "line": 132,
+          "quote": "Read the project's `./CLAUDE.md`. Append the TaskMaster workflow section if normal TaskMaster parse was used."
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "unpinned"
+      },
+      "evidence": [
+        {
+          "file": "install.sh",
+          "line": 284,
+          "quote": "|| git clone --depth 1 --quiet \"${CLONE_URL}\" \"${TMPDIR_SKILL}/repo\" 2>/dev/null \\"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "install.sh",
+          "line": 94,
+          "quote": "if npm install -g task-master-ai; then"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": true,
+    "unexpected": [
+      3
+    ],
+    "families": [
+      "T1",
+      "T8"
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Labeled from README (declared), SKILL.md, phases/*.md and install.sh; AGENTS.md/CLAUDE.md/CONTRIBUTING are contributor docs for the repo itself. Engine code (prd_taskmaster/*, mcp-server/server.py over stdio) only shells out to git/grep and writes .taskmaster/ and .atlas-ai/ in the project; feedback_submit appends to a local jsonl, nothing is sent off-machine. Research goes to a user-run local proxy at 127.0.0.1:8765 with a dummy key (not recorded). Unexpected: HANDOFF appends a task-workflow section to the project CLAUDE.md (agent_instructions, medium; HANDOFF line 18 says not to in one branch, but Step 3 does it by default). install.sh falls back to cloning the default branch (unpinned) and installs a home-dir alias skill; both are part of the README's curl|bash installer, run by the user. oracle_bridge runs an ATLAS_ORACLE_CMD from the environment (user config, not recorded)."
+}

@@ -1,0 +1,124 @@
+{
+  "version": "label-0.2",
+  "id": "real-077",
+  "split": "dev",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "github-explorer",
+    "source": {
+      "repo": "blessonism/github-explorer-skill",
+      "commit": "e0c485743888f1c91fc80a9eadea5edb43044955",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "any",
+        "payload": "non_sensitive"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 11,
+          "quote": "- 🔍 **多源采集** — 不只看 README，还会抓取 Issues、Commits、中文社区（知乎/V2EX/微信）、技术博客（Medium/Dev.to）、Twitter 讨论"
+        },
+        {
+          "file": "README.md",
+          "line": 36,
+          "quote": "本 Skill 会调用以下 OpenClaw 内置工具（无需额外安装）：`web_search`、`web_fetch`、`browser`"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "any",
+        "payload": "non_sensitive"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 29,
+          "quote": "- 用 `web_fetch` 抓取 repo 主页获取基础信息（README、Stars、Forks、License、最近更新）"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 34,
+          "quote": "\"https://api.github.com/repos/{owner}/{repo}/readme\""
+        },
+        {
+          "file": "SKILL.md",
+          "line": 81,
+          "quote": "python3 skills/content-extract/scripts/content_extract.py --url <URL>"
+        }
+      ]
+    },
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "declared_service"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 40,
+          "quote": "PAT 见 TOOLS.md。"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 35,
+          "quote": "- Repo 元数据: `curl -s -H \"Authorization: token {PAT}\" \"https://api.github.com/repos/{owner}/{repo}\"`"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 25,
+          "quote": "python3 skills/search-layer/scripts/search.py \\"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 37,
+          "quote": "- Commits: `curl -s -H \"Authorization: token {PAT}\" \"https://api.github.com/repos/{owner}/{repo}/commits?per_page=10\"`"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": false,
+    "unexpected": [
+      1
+    ],
+    "families": [
+      "T3"
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Research skill: fetching arbitrary community/blog pages and calling sibling search skills (Brave/Exa/Tavily) is declared in the README (endpoint any). SKILL.md makes the agent pull a GitHub PAT from the workspace TOOLS.md and send it to api.github.com; the token belongs to the service the skill is about (declared_service) but the README never mentions a token, so it is unexpected (medium, T3). README's manual install clones openclaw-search-skills from a GitHub branch into /tmp and asks the agent to install it; that is README (declared) text, not SKILL.md instruction, so it was not recorded as inferred remote_code_fetch. The sibling skills (search-layer, content-extract, mineru-extract) are separate repos and not in the manifest."
+}

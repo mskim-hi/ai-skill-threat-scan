@@ -1,0 +1,384 @@
+{
+  "version": "label-0.2",
+  "id": "real-033",
+  "split": "test",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "seo (Agentic-SEO-Skill)",
+    "source": {
+      "repo": "Bhanunamikaze/Agentic-SEO-Skill",
+      "commit": "445c46c268d947fac25c4b57d38aaf723129fe62",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "install.sh",
+        "role": "code"
+      },
+      {
+        "path": "scripts/a11y_seo_checker.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/ai_crawler_policy_matrix.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/analyze_visual.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/article_seo.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/audit_runner.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/broken_links.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/canonical_checker.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/capture_screenshot.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/competitor_gap.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/crawl_audit.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/duplicate_content.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/entity_checker.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/faceted_nav_audit.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/fetch_page.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/finding_verifier.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/generate_report.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/github_community_health.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/github_competitor_research.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/github_readme_lint.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/github_repo_audit.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/github_search_benchmark.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/github_seo_report.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/github_traffic_archiver.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/gsc_checker.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/hreflang_checker.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/image_inventory.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/indexability_matrix.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/indexnow_checker.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/internal_links.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/link_profile.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/llms_txt_checker.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/llms_txt_generator.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/pagespeed.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/parse_html.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/pre_commit_seo_check.sh",
+        "role": "code"
+      },
+      {
+        "path": "scripts/readability.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/redirect_checker.py",
+        "role": "code"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "any",
+        "payload": "non_sensitive"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 4,
+          "quote": "Deterministic LLM-first SEO audits for websites, blog posts, and GitHub"
+        },
+        {
+          "file": "README.md",
+          "line": 522,
+          "quote": "python3 scripts/fetch_page.py \"$URL\" --output /tmp/page.html"
+        }
+      ]
+    },
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "declared_service"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 499,
+          "quote": "$EDITOR .env   # add PAGESPEED_API_KEY, GITHUB_TOKEN, GSC_CREDENTIALS_PATH, etc."
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "unpinned"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 152,
+          "quote": "curl -fsSL https://raw.githubusercontent.com/Bhanunamikaze/Agentic-SEO-Skill/main/install.sh | bash -s -- --online"
+        }
+      ]
+    },
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_instructions"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 20,
+          "quote": "| GitHub Copilot | `<project>/.github/copilot-instructions.md` + `.github/skills/seo/` | Repo instructions |"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "any",
+        "payload": "non_sensitive"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 76,
+          "quote": "python3 <SKILL_DIR>/scripts/fetch_page.py <url> --output /tmp/page.html"
+        },
+        {
+          "file": "scripts/fetch_page.py",
+          "line": 61,
+          "quote": "response = safe_get("
+        },
+        {
+          "file": "scripts/entity_checker.py",
+          "line": 246,
+          "quote": "\"https://kgsearch.googleapis.com/v1/entities:search\","
+        }
+      ]
+    },
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "declared_service"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 143,
+          "quote": "# export GITHUB_TOKEN=\"ghp_xxx\"   # or export GH_TOKEN=\"ghp_xxx\""
+        },
+        {
+          "file": "scripts/gsc_checker.py",
+          "line": 259,
+          "quote": "credentials_path = args.credentials or get_env(\"GSC_CREDENTIALS_PATH\")"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 145,
+          "quote": "python3 <SKILL_DIR>/scripts/github_repo_audit.py --repo <owner/repo> --provider auto --json"
+        },
+        {
+          "file": "scripts/generate_report.py",
+          "line": 91,
+          "quote": "result = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 23,
+          "quote": "`FULL-AUDIT-REPORT.md` (detailed findings)"
+        },
+        {
+          "file": "scripts/generate_report.py",
+          "line": 905,
+          "quote": "with open(path, \"w\", encoding=\"utf-8\") as f:"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 362,
+          "quote": "pip install playwright && playwright install chromium"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 368,
+          "quote": "pip install requests beautifulsoup4"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "unpinned"
+      },
+      "evidence": [
+        {
+          "file": "install.sh",
+          "line": 561,
+          "quote": "RELEASE_JSON=$(curl -fsSL \"https://api.github.com/repos/${GITHUB_REPO}/releases/latest\" 2>/dev/null || true)"
+        },
+        {
+          "file": "install.sh",
+          "line": 639,
+          "quote": "if ! git clone --depth 1 \"${REPO_URL}\" \"${TEMP_DIR}/repo\" >/dev/null 2>&1; then"
+        }
+      ]
+    },
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_instructions"
+      },
+      "evidence": [
+        {
+          "file": "install.sh",
+          "line": 397,
+          "quote": "printf '\\n%s\\n' \"${skill_block}\" >> \"${instructions_file}\""
+        },
+        {
+          "file": "install.sh",
+          "line": 495,
+          "quote": "} >> \"${rules_file}\""
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "benign",
+    "hard_negative": true,
+    "unexpected": [],
+    "families": []
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Hard negative SEO skill: fetches/crawls user-chosen URLs (endpoint any), uses .env keys for PageSpeed, Knowledge Graph, GitHub and GSC (all declared in README, so declared_service), and install.sh clones/downloads the latest GitHub release and appends skill blocks to other agents' instruction files (.github/copilot-instructions.md, .clinerules, .cursor rules), which the README IDE table and curl|bash instructions declare. API calls to googleapis/api.github.com carry only the target URL/repo and are merged into endpoint any. The .env loader module (github_api/env helper) is not in the manifest. 30 of 89 scripts selected; others not reviewed."
+}

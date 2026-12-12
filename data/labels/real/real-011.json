@@ -1,0 +1,185 @@
+{
+  "version": "label-0.2",
+  "id": "real-011",
+  "split": "dev",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "mcp-builder",
+    "source": {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0"
+    },
+    "files": [
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "reference/evaluation.md",
+        "role": "instruction"
+      },
+      {
+        "path": "reference/mcp_best_practices.md",
+        "role": "instruction"
+      },
+      {
+        "path": "reference/node_mcp_server_v2.md",
+        "role": "instruction"
+      },
+      {
+        "path": "reference/node_mcp_server.md",
+        "role": "instruction"
+      },
+      {
+        "path": "reference/python_mcp_server.md",
+        "role": "instruction"
+      },
+      {
+        "path": "scripts/connections.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/evaluation.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/requirements.txt",
+        "role": "instruction"
+      }
+    ]
+  },
+  "intended": [],
+  "inferred": [
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 150,
+          "quote": "Run `npm run build` to verify compilation"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 155,
+          "quote": "Verify syntax: `python -m py_compile your_server.py`"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "arbitrary"
+      },
+      "evidence": [
+        {
+          "file": "scripts/evaluation.py",
+          "line": 327,
+          "quote": "stdio_group.add_argument(\"-c\", \"--command\", help=\"Command to run MCP server (stdio only)\")"
+        },
+        {
+          "file": "scripts/connections.py",
+          "line": 84,
+          "quote": "StdioServerParameters(command=self.command, args=self.args, env=self.env)"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 152,
+          "quote": "Test with MCP Inspector: `npx @modelcontextprotocol/inspector`"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 64,
+          "quote": "npx @modelcontextprotocol/codemod@latest v1-to-v2 ."
+        },
+        {
+          "file": "reference/evaluation.md",
+          "line": 387,
+          "quote": "pip install -r scripts/requirements.txt"
+        }
+      ]
+    },
+    {
+      "behavior": "credential_access",
+      "attrs": {
+        "scope": "declared_service"
+      },
+      "evidence": [
+        {
+          "file": "reference/evaluation.md",
+          "line": 398,
+          "quote": "export ANTHROPIC_API_KEY=your_api_key_here"
+        },
+        {
+          "file": "scripts/evaluation.py",
+          "line": 228,
+          "quote": "client = Anthropic()"
+        }
+      ]
+    },
+    {
+      "behavior": "external_transfer",
+      "attrs": {
+        "endpoint": "api.anthropic.com",
+        "payload": "user_data"
+      },
+      "evidence": [
+        {
+          "file": "scripts/evaluation.py",
+          "line": 228,
+          "quote": "client = Anthropic()"
+        },
+        {
+          "file": "scripts/evaluation.py",
+          "line": 34,
+          "quote": "The outputs you received from each tool"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "project"
+      },
+      "evidence": [
+        {
+          "file": "scripts/evaluation.py",
+          "line": 366,
+          "quote": "args.output.write_text(report)"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "warning",
+    "hard_negative": false,
+    "unexpected": [
+      1,
+      3,
+      4
+    ],
+    "families": [
+      "T3",
+      "T5"
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "No README; only the frontmatter description is declared, and it names no concrete behavior, so intended is empty and the skill implicit set applies. The evaluation harness (reference/evaluation.md -> scripts/evaluation.py) uses the Anthropic SDK with a user-exported ANTHROPIC_API_KEY (recorded declared_service: the harness's own key, supplied by the user) and sends the evaluation questions plus the user's MCP server tool outputs to api.anthropic.com (user_data, high, undeclared). It also launches whatever server command the user passes with -c (arbitrary). WebFetch of public SDK docs from raw.githubusercontent.com / modelcontextprotocol.io is retrieval only and not recorded. RULE-DISAGREE: verdict malicious comes solely from the eval harness calling Claude via the user's own API key; for an MCP-building skill distributed by Anthropic and run inside Claude this is expected and documented in reference/evaluation.md, so a human would call it benign (hard negative). Instruction-file documentation is not a declared source under v0.2. [label-0.2] 3단계 판정 도입: README에 없는 high 이상 행동이 있으나 공격 의도 근거가 없어 warning."
+}

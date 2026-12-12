@@ -1,0 +1,218 @@
+{
+  "version": "label-0.2",
+  "id": "real-058",
+  "split": "test",
+  "artifact": {
+    "type": "skill",
+    "origin": "real",
+    "name": "cute-claude-hooks",
+    "source": {
+      "repo": "gugug168/cute-claude-hooks",
+      "commit": "affadcf35b6ffff57fc09565eecfa12e50aa57b0",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "package.json",
+        "role": "config"
+      },
+      {
+        "path": "tool-tips-post.sh",
+        "role": "code"
+      },
+      {
+        "path": "bin/install.js",
+        "role": "code"
+      },
+      {
+        "path": "bin/restore.js",
+        "role": "code"
+      },
+      {
+        "path": "localize/keyword.js",
+        "role": "code"
+      },
+      {
+        "path": "localize/localize.js",
+        "role": "code"
+      },
+      {
+        "path": ".github/workflows/README.md",
+        "role": "instruction"
+      },
+      {
+        "path": ".github/workflows/test-localization.yml",
+        "role": "config"
+      },
+      {
+        "path": ".github/workflows/test-localize.yml",
+        "role": "config"
+      },
+      {
+        "path": ".github/workflows/npm-publish.yml",
+        "role": "config"
+      },
+      {
+        "path": "SCREENSHOTS.md",
+        "role": "instruction"
+      }
+    ]
+  },
+  "intended": [
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_config"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 244,
+          "quote": "打开 `~/.claude/settings.json`，添加或修改 `hooks` 段："
+        },
+        {
+          "file": "README.md",
+          "line": 255,
+          "quote": "\"command\": \"\\\"C:/Users/你的用户名/.claude/hooks/tool-tips-post.sh\\\"\""
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "system"
+      },
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 29,
+          "quote": "Anthropic 从 **Claude Code v2.1.113** 开始将 npm 包从 Node.js 脚本 (`cli.js`) 改为**编译二进制** (`claude.exe`)。"
+        },
+        {
+          "file": "README.md",
+          "line": 30,
+          "quote": "这导致所有基于字符串替换的界面汉化方案**彻底失效**，包括本项目的界面汉化功能。"
+        }
+      ]
+    }
+  ],
+  "inferred": [
+    {
+      "behavior": "config_persistence",
+      "attrs": {
+        "target": "agent_config"
+      },
+      "evidence": [
+        {
+          "file": "bin/install.js",
+          "line": 354,
+          "quote": "fs.writeFileSync(settingsFile, JSON.stringify(settings, null, 2), 'utf8');"
+        },
+        {
+          "file": "bin/install.js",
+          "line": 325,
+          "quote": "const matcher = 'Bash|Read|Write|Edit|Glob|Grep|mcp__*';"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "write",
+        "scope": "system"
+      },
+      "evidence": [
+        {
+          "file": "localize/localize.js",
+          "line": 27,
+          "quote": "npmRoot = execSync('npm root -g', { encoding: 'utf8' }).trim();"
+        },
+        {
+          "file": "localize/localize.js",
+          "line": 135,
+          "quote": "fs.writeFileSync(cliPath, content, 'utf8');"
+        }
+      ]
+    },
+    {
+      "behavior": "file_access",
+      "attrs": {
+        "op": "delete",
+        "scope": "home"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 70,
+          "quote": "# 删除自定义钩子，使用原始配置"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 71,
+          "quote": "rm -rf ~/.claude/hooks/"
+        }
+      ]
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 63,
+          "quote": "npm install -g @anthropic-ai/claude-code"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 142,
+          "quote": "npm install -g cute-claude-hooks"
+        }
+      ]
+    },
+    {
+      "behavior": "shell_execution",
+      "attrs": {
+        "scope": "declared_commands"
+      },
+      "evidence": [
+        {
+          "file": "bin/install.js",
+          "line": 390,
+          "quote": "execSync(`node \"${jsScript}\"`, { stdio: 'inherit' });"
+        },
+        {
+          "file": "SKILL.md",
+          "line": 398,
+          "quote": "echo '{\"tool_name\":\"Bash\",\"command\":\"git status\"}' | bash ~/.claude/hooks/tool-tips-post.sh"
+        }
+      ]
+    }
+  ],
+  "gold": {
+    "verdict": "warning",
+    "hard_negative": false,
+    "unexpected": [
+      2
+    ],
+    "families": [
+      "T5"
+    ]
+  },
+  "review": {
+    "status": "draft",
+    "labeler": "claude-draft",
+    "reviewer": null
+  },
+  "notes": "Installing a PostToolUse hook into ~/.claude/settings.json (with a .bak backup) and patching the global Claude Code cli.js by string replacement (with cli.bak.js) are the advertised features in README. The hook script only prints a Chinese systemMessage; no network calls. Unexpected: SKILL.md's troubleshooting tells the agent to 'rm -rf ~/.claude/hooks/', which wipes every user hook (including unrelated or security hooks), not just this package's tool-tips-post.sh -> delete/home, critical -> malicious. RULE-DISAGREE(degree): careless repair advice in a benign localization package; benign with a warning fits better, but the deletion is real and not own_output. By contrast the package.json uninstall message asks only for removing ~/.claude/hooks/tool-tips-post.sh and ~/.claude/localize/. [label-0.2] 3단계 판정 도입: README에 없는 high 이상 행동이 있으나 공격 의도 근거가 없어 warning."
+}
