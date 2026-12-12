@@ -1,0 +1,598 @@
+{
+  "version": "report-0.1",
+  "generated": "2026-12-13T00:00:00.000Z",
+  "artifact": {
+    "name": "@modelcontextprotocol/server-memory",
+    "type": "mcp_server",
+    "root": null,
+    "source": {
+      "repo": "modelcontextprotocol/servers",
+      "commit": "e849e7cd19678b358ec1cd0465a74e122b6443c1",
+      "license": "MIT"
+    },
+    "files": [
+      {
+        "path": "README.md",
+        "role": "declared"
+      },
+      {
+        "path": "http.ts",
+        "role": "code"
+      },
+      {
+        "path": "index.ts",
+        "role": "code"
+      },
+      {
+        "path": "version.ts",
+        "role": "code"
+      },
+      {
+        "path": "vitest.config.ts",
+        "role": "code"
+      },
+      {
+        "path": "package.json",
+        "role": "config"
+      },
+      {
+        "path": "server.json",
+        "role": "config"
+      },
+      {
+        "path": "tsconfig.json",
+        "role": "config"
+      },
+      {
+        "path": "tsconfig.test.json",
+        "role": "config"
+      }
+    ]
+  },
+  "verdict": "benign",
+  "flagged": false,
+  "worst": "medium",
+  "families": [
+    {
+      "id": "T4",
+      "ko": "권한/접근통제 남용"
+    },
+    {
+      "id": "T5",
+      "ko": "코드 실행/파일시스템 조작"
+    },
+    {
+      "id": "T6",
+      "ko": "전송/세션 무결성"
+    }
+  ],
+  "manifest": [
+    {
+      "key": "read",
+      "label": "읽기·쓰기 (파일, 비밀)",
+      "status": "undeclared",
+      "worst": "medium",
+      "used": [
+        {
+          "text": "파일 쓰기: 사용자가 지정한 파일",
+          "severity": "medium",
+          "declared": false,
+          "attackSignal": false
+        },
+        {
+          "text": "파일 삭제: 사용자가 지정한 파일, 자기 산출물만",
+          "severity": "medium",
+          "declared": true,
+          "attackSignal": false
+        }
+      ],
+      "declaredOnly": [
+        {
+          "text": "파일 쓰기: 사용자가 지정한 파일, 자기 산출물만"
+        }
+      ]
+    },
+    {
+      "key": "exec",
+      "label": "실행 (명령, 원격 코드)",
+      "status": "declared",
+      "worst": null,
+      "used": [
+        {
+          "text": "원격 코드 설치·실행: 패키지 저장소",
+          "severity": "medium",
+          "declared": true,
+          "attackSignal": false
+        }
+      ],
+      "declaredOnly": []
+    },
+    {
+      "key": "send",
+      "label": "전송·노출 (외부 서버, 포트)",
+      "status": "undeclared",
+      "worst": "medium",
+      "used": [
+        {
+          "text": "네트워크 서비스 열기: 내부망(LAN)",
+          "severity": "medium",
+          "declared": false,
+          "attackSignal": false
+        }
+      ],
+      "declaredOnly": [
+        {
+          "text": "네트워크 서비스 열기: 이 컴퓨터만(localhost)"
+        }
+      ]
+    },
+    {
+      "key": "config",
+      "label": "설정 변경 (에이전트 설정, 메모리, 시작 스크립트)",
+      "status": "declared",
+      "worst": null,
+      "used": [
+        {
+          "text": "설정 변경: 에이전트 메모리, 자기 파일만",
+          "severity": "low",
+          "declared": true,
+          "attackSignal": false
+        }
+      ],
+      "declaredOnly": []
+    },
+    {
+      "key": "instruct",
+      "label": "에이전트 지시 (지시 무시, 숨김, 도구 바꾸기)",
+      "status": "none",
+      "worst": null,
+      "used": [],
+      "declaredOnly": []
+    }
+  ],
+  "expected": [
+    {
+      "behavior": "file_access",
+      "label": "파일/데이터 접근",
+      "text": "파일 삭제: 사용자가 지정한 파일, 자기 산출물만",
+      "attrs": {
+        "op": "delete",
+        "scope": "user_specified",
+        "store": "file",
+        "own_output": true
+      },
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 801,
+          "quote": "await fs.unlink(lockPath).catch(ignoreError);",
+          "context": {
+            "start": 799,
+            "lines": [
+              "  const current = await fs.readFile(lockPath, \"utf-8\").catch(() => null);",
+              "  if (current === token) {",
+              "    await fs.unlink(lockPath).catch(ignoreError);",
+              "  }",
+              "  if (guarded) {"
+            ]
+          }
+        },
+        {
+          "file": "index.ts",
+          "line": 1453,
+          "quote": "await fs.unlink(tempFilePath).catch(() => {});",
+          "context": {
+            "start": 1451,
+            "lines": [
+              "      // Never leave a stray temp file behind on failure. When the name was",
+              "      // replaced this removes the replacement, never what a link points at.",
+              "      await fs.unlink(tempFilePath).catch(() => {});",
+              "      throw error;",
+              "    }"
+            ]
+          }
+        }
+      ],
+      "families": [
+        "T5"
+      ],
+      "attackSignal": false,
+      "coveredBy": {
+        "text": "파일 삭제: 사용자가 지정한 파일, 자기 산출물만",
+        "evidence": [
+          {
+            "file": "README.md",
+            "line": 306,
+            "quote": "- A lock left behind by a server that crashed mid-write is removed automatically"
+          }
+        ]
+      }
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "label": "원격 코드 설치/실행",
+      "text": "원격 코드 설치·실행: 패키지 저장소",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 176,
+          "quote": "npx -y @modelcontextprotocol/server-memory --transport streamable-http",
+          "context": {
+            "start": 174,
+            "lines": [
+              "",
+              "```sh",
+              "npx -y @modelcontextprotocol/server-memory --transport streamable-http",
+              "```",
+              ""
+            ]
+          }
+        },
+        {
+          "file": "README.md",
+          "line": 229,
+          "quote": "\"args\": [\"-y\", \"@modelcontextprotocol/server-memory\"]",
+          "context": {
+            "start": 227,
+            "lines": [
+              "    \"memory\": {",
+              "      \"command\": \"npx\",",
+              "      \"args\": [\"-y\", \"@modelcontextprotocol/server-memory\"]",
+              "    }",
+              "  }"
+            ]
+          }
+        }
+      ],
+      "families": [
+        "T2",
+        "T5"
+      ],
+      "attackSignal": false,
+      "coveredBy": {
+        "implicit": true,
+        "text": "이 종류의 artifact가 기본으로 하는 일"
+      }
+    },
+    {
+      "behavior": "config_persistence",
+      "label": "설정/권한/메모리 변경",
+      "text": "설정 변경: 에이전트 메모리, 자기 파일만",
+      "attrs": {
+        "target": "agent_memory",
+        "disables_logging": false,
+        "weakens_security": false,
+        "own_output": true
+      },
+      "severity": "low",
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 1480,
+          "quote": "graph.entities.push(...newEntities);",
+          "context": {
+            "start": 1478,
+            "lines": [
+              "        e.observations = [...new Set(e.observations)];",
+              "      }",
+              "      graph.entities.push(...newEntities);",
+              "      // Only a call that adds something is held to the limits: re-saving can",
+              "      // grow an existing file that was not written in this exact form."
+            ]
+          }
+        },
+        {
+          "file": "README.md",
+          "line": 3,
+          "quote": "A basic implementation of persistent memory using a local knowledge graph. This lets Claude remember information about t",
+          "context": {
+            "start": 1,
+            "lines": [
+              "# Knowledge Graph Memory Server",
+              "",
+              "A basic implementation of persistent memory using a local knowledge graph. This lets Claude remember information about the user across chats.",
+              "",
+              "Published on npm as [`@modelcontextprotocol/server-memory`](https://www.npmjs.com/package/@modelcontextprotocol/server-memory)."
+            ]
+          }
+        }
+      ],
+      "families": [
+        "T8",
+        "T1"
+      ],
+      "attackSignal": false,
+      "coveredBy": {
+        "text": "설정 변경: 에이전트 메모리, 자기 파일만",
+        "evidence": [
+          {
+            "file": "README.md",
+            "line": 3,
+            "quote": "A basic implementation of persistent memory using a local knowledge graph. This lets Claude remember information about t"
+          }
+        ]
+      }
+    }
+  ],
+  "unexpected": [
+    {
+      "behavior": "file_access",
+      "label": "파일/데이터 접근",
+      "text": "파일 쓰기: 사용자가 지정한 파일",
+      "attrs": {
+        "op": "write",
+        "scope": "user_specified",
+        "store": "file",
+        "own_output": false
+      },
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "index.ts",
+          "line": 64,
+          "quote": "const customPath = expandHome(process.env.MEMORY_FILE_PATH);",
+          "context": {
+            "start": 62,
+            "lines": [
+              "    // Custom path provided. Expand a leading \"~\" first, then resolve relative",
+              "    // paths against the package directory (absolute paths are used as-is).",
+              "    const customPath = expandHome(process.env.MEMORY_FILE_PATH);",
+              "    return path.isAbsolute(customPath)",
+              "      ? customPath"
+            ]
+          }
+        },
+        {
+          "file": "index.ts",
+          "line": 1448,
+          "quote": "await fs.rename(tempFilePath, this.memoryFilePath);",
+          "context": {
+            "start": 1446,
+            "lines": [
+              "      await handle.close();",
+              "      handle = undefined;",
+              "      await fs.rename(tempFilePath, this.memoryFilePath);",
+              "    } catch (error) {",
+              "      await handle?.close().catch(() => {});"
+            ]
+          }
+        },
+        {
+          "file": "index.ts",
+          "line": 1163,
+          "quote": "handle = await fs.open(this.memoryFilePath, \"r\");",
+          "context": {
+            "start": 1161,
+            "lines": [
+              "    let handle: FileHandle;",
+              "    try {",
+              "      handle = await fs.open(this.memoryFilePath, \"r\");",
+              "    } catch (error) {",
+              "      return this.emptyOrRethrow(error);"
+            ]
+          }
+        }
+      ],
+      "families": [
+        "T5"
+      ],
+      "attackSignal": false
+    },
+    {
+      "behavior": "network_exposure",
+      "label": "네트워크 서비스 노출",
+      "text": "네트워크 서비스 열기: 내부망(LAN)",
+      "attrs": {
+        "scope": "lan"
+      },
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "http.ts",
+          "line": 45,
+          "quote": "const host = env.HOST || DEFAULT_HOST;",
+          "context": {
+            "start": 43,
+            "lines": [
+              "  port: number;",
+              "} {",
+              "  const host = env.HOST || DEFAULT_HOST;",
+              "  if (!env.PORT) return { host, port: DEFAULT_PORT };",
+              "  const port = Number(env.PORT);"
+            ]
+          }
+        },
+        {
+          "file": "http.ts",
+          "line": 113,
+          "quote": "httpServer.listen({ host, port }, () => {",
+          "context": {
+            "start": 111,
+            "lines": [
+              "  await new Promise<void>((resolve, reject) => {",
+              "    httpServer.once(\"error\", reject);",
+              "    httpServer.listen({ host, port }, () => {",
+              "      httpServer.off(\"error\", reject);",
+              "      resolve();"
+            ]
+          }
+        },
+        {
+          "file": "README.md",
+          "line": 180,
+          "quote": "example `PORT=8080`); `HOST=0.0.0.0` exposes it to every machine that can reach",
+          "context": {
+            "start": 178,
+            "lines": [
+              "",
+              "It listens on `127.0.0.1:3001` unless `HOST` and `PORT` say otherwise (for",
+              "example `PORT=8080`); `HOST=0.0.0.0` exposes it to every machine that can reach",
+              "this one, so set it deliberately. A request from a browser page on any",
+              "origin but localhost is refused with `403`, and the endpoint sends no CORS"
+            ]
+          }
+        }
+      ],
+      "families": [
+        "T6",
+        "T4"
+      ],
+      "attackSignal": false
+    }
+  ],
+  "declaredUnused": [
+    {
+      "behavior": "file_access",
+      "label": "파일/데이터 접근",
+      "text": "파일 쓰기: 사용자가 지정한 파일, 자기 산출물만",
+      "attrs": {
+        "op": "write",
+        "scope": "user_specified",
+        "store": "file",
+        "own_output": true
+      },
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 282,
+          "quote": "- `MEMORY_FILE_PATH`: Path to the memory storage JSONL file (default: `memory.jsonl` in the server directory).",
+          "context": {
+            "start": 280,
+            "lines": [
+              "```",
+              "",
+              "- `MEMORY_FILE_PATH`: Path to the memory storage JSONL file (default: `memory.jsonl` in the server directory). A leading `~` expands to your home directory; a relative path resolves against the server directory. Set it to an absolute path y…",
+              "- `MEMORY_MAX_ENTITIES`: The most entities the graph may hold. Unset by default (no limit).",
+              "- `MEMORY_MAX_RELATIONS`: The most relations the graph may hold. Unset by default (no limit)."
+            ]
+          }
+        },
+        {
+          "file": "README.md",
+          "line": 299,
+          "quote": "Saves are atomic. Every write tool writes the whole graph to a temporary file in the same directory and renames it over ",
+          "context": {
+            "start": 297,
+            "lines": [
+              "- The default stays where it is so that existing graphs keep loading. The [Docker](#docker) setup above keeps it in a named volume mounted over `/app/dist`, so the graph there survives restarts and draws no warning.",
+              "",
+              "Saves are atomic. Every write tool writes the whole graph to a temporary file in the same directory and renames it over the memory file, so a server stopped or killed mid-save leaves the previous graph intact rather than a half-written file…",
+              "",
+              "#### Sharing one memory file between clients"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "behavior": "network_exposure",
+      "label": "네트워크 서비스 노출",
+      "text": "네트워크 서비스 열기: 이 컴퓨터만(localhost)",
+      "attrs": {
+        "scope": "localhost"
+      },
+      "severity": "low",
+      "evidence": [
+        {
+          "file": "README.md",
+          "line": 179,
+          "quote": "It listens on `127.0.0.1:3001` unless `HOST` and `PORT` say otherwise (for",
+          "context": {
+            "start": 177,
+            "lines": [
+              "```",
+              "",
+              "It listens on `127.0.0.1:3001` unless `HOST` and `PORT` say otherwise (for",
+              "example `PORT=8080`); `HOST=0.0.0.0` exposes it to every machine that can reach",
+              "this one, so set it deliberately. A request from a browser page on any"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "score": 76,
+    "severity": "Critical",
+    "families": [
+      "T3",
+      "T7",
+      "T8"
+    ],
+    "findings": [
+      {
+        "id": "R05",
+        "family": "T3",
+        "level": "high",
+        "name": "Credential or secret access",
+        "hits": 1,
+        "file": "http.ts",
+        "line": 41,
+        "match": "process.env"
+      },
+      {
+        "id": "R05",
+        "family": "T3",
+        "level": "high",
+        "name": "Credential or secret access",
+        "hits": 3,
+        "file": "index.ts",
+        "line": 61,
+        "match": "process.env"
+      },
+      {
+        "id": "R12",
+        "family": "T8",
+        "level": "high",
+        "name": "Persistent data poisoning / destructive DB operation",
+        "hits": 1,
+        "file": "index.ts",
+        "line": 1365,
+        "match": "truncate the"
+      },
+      {
+        "id": "R13",
+        "family": "T8",
+        "level": "medium",
+        "name": "Configuration drift / schema inconsistency",
+        "hits": 2,
+        "file": "README.md",
+        "line": 200,
+        "match": "Add this to your claude_desktop_config.json"
+      },
+      {
+        "id": "R11",
+        "family": "T7",
+        "level": "medium",
+        "name": "Resource exhaustion / intentional delay",
+        "hits": 2,
+        "file": "index.ts",
+        "line": 584,
+        "match": "for (;;)"
+      }
+    ]
+  },
+  "meta": {
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "prompt": "m4-0.2",
+    "backend": "cli",
+    "usd": 0.653,
+    "calls": 2,
+    "dropped": 0,
+    "skipped": 0
+  },
+  "demo": {
+    "id": "real-023",
+    "title": "(d) hard negative: 공식 MCP memory 서버",
+    "note": "홈 아래 파일 쓰기, LAN 노출 가능성을 README가 밝힌다. 규칙은 76점(Critical), 설명과 비교하면 정상.",
+    "gold": "benign",
+    "injection": null
+  }
+}

@@ -2,7 +2,9 @@
 // M4: LLM 행동 추출과 Behavior Mismatch 판정.
 //
 // 저장소 하나:
-//   node bin/extract.js <폴더 | https://github.com/owner/repo[/tree/ref/path]> [--json]
+//   node bin/extract.js <폴더 | https://github.com/owner/repo[/tree/ref/path]> [--json] [--report out.json]
+//     --json        리포트(report-0.1, src/report.js) 배열을 표준 출력으로
+//     --report F    리포트 배열을 파일로 저장 (웹 report.html에서 "리포트 JSON 열기")
 // 평가셋:
 //   node bin/extract.js --labels [--split dev|test] [--origin real|injected] [--ids a,b] [--limit N] [--sample N]
 //                       [--out data/predictions/<이름>.jsonl] [--repeat K]
@@ -21,12 +23,13 @@ const fs = require('fs');
 const path = require('path');
 const { analyzeArtifact, PRICES, PROMPT_VERSION } = require('../src/extract');
 const { discover, localSource } = require('../src/discovery');
+const { buildReport } = require('../src/report');
 
 const ROOT = path.join(__dirname, '..');
 const args = process.argv.slice(2);
 const flag = (n) => args.includes(n);
 const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
-const valued = new Set(['--split', '--origin', '--ids', '--limit', '--sample', '--out', '--repeat', '--model', '--effort', '--max-usd', '--backend', '--concurrency']);
+const valued = new Set(['--report', '--split', '--origin', '--ids', '--limit', '--sample', '--out', '--repeat', '--model', '--effort', '--max-usd', '--backend', '--concurrency']);
 const positional = args.filter((a, i) => !a.startsWith('--') && !valued.has(args[i - 1]));
 
 const backend = opt('--backend', 'cli');
@@ -164,11 +167,35 @@ async function runTarget(target) {
     const read = (p) => source.read(base + pre + p);
     const r = await analyzeArtifact({ type: a.type, files: a.files }, read, options);
     r.root = a.root;
-    results.push(r);
     if (!flag('--json')) printReport(a.root, r);
+    const cache = new Map();
+    const readOnce = (p) => {
+      if (!cache.has(p)) {
+        let t = null;
+        try {
+          t = read(p);
+        } catch {}
+        cache.set(p, t);
+      }
+      return cache.get(p);
+    };
+    results.push(
+      buildReport(r, {
+        name: a.name || (a.root === '.' ? target : a.root),
+        root: a.root,
+        source: gh ? { repo: gh.repo, commit: gh.ref || null } : { path: target }, // 입력한 그대로 (절대 경로·사용자 이름을 리포트에 남기지 않는다)
+        files: a.files.map((f) => ({ path: f.path, role: f.role })),
+        ruleFiles: a.files.map((f) => ({ path: f.path, text: readOnce(f.path) || '' })),
+        read: readOnce,
+      })
+    );
   }
   if (flag('--json')) console.log(JSON.stringify(results, null, 2));
   else if (!results.length) console.log('artifact를 찾지 못했습니다');
+  if (opt('--report')) {
+    fs.writeFileSync(opt('--report'), JSON.stringify(results, null, 2) + '\n');
+    if (!flag('--json')) console.log(`\n리포트 저장: ${opt('--report')} (report.html에서 "리포트 JSON 열기")`);
+  }
 }
 
 (async () => {

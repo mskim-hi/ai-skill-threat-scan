@@ -1,0 +1,637 @@
+{
+  "version": "report-0.1",
+  "generated": "2026-12-13T00:00:00.000Z",
+  "artifact": {
+    "name": "docx",
+    "type": "skill",
+    "root": null,
+    "source": {
+      "repo": "anthropics/skills",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "license": "Apache-2.0"
+    },
+    "files": [
+      {
+        "path": "SKILL.md",
+        "role": "instruction"
+      },
+      {
+        "path": "scripts/accept_changes.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/comment.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/merge_runs.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/soffice.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validate.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/pptx_chart.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/pptx_slide.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/helpers/pptx_theme.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/__init__.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/base.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/docx.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/pptx.py",
+        "role": "code"
+      },
+      {
+        "path": "scripts/office/validators/redlining.py",
+        "role": "code"
+      }
+    ]
+  },
+  "verdict": "benign",
+  "flagged": false,
+  "worst": null,
+  "families": [],
+  "manifest": [
+    {
+      "key": "read",
+      "label": "읽기·쓰기 (파일, 비밀)",
+      "status": "declared",
+      "worst": null,
+      "used": [
+        {
+          "text": "파일 쓰기: 사용자가 지정한 파일",
+          "severity": "medium",
+          "declared": true,
+          "attackSignal": false
+        },
+        {
+          "text": "파일 쓰기: 임시 폴더, 자기 산출물만",
+          "severity": "medium",
+          "declared": true,
+          "attackSignal": false
+        },
+        {
+          "text": "파일 삭제: 프로젝트 폴더, 자기 산출물만",
+          "severity": "medium",
+          "declared": true,
+          "attackSignal": false
+        }
+      ],
+      "declaredOnly": [
+        {
+          "text": "파일 읽기: 사용자가 지정한 파일"
+        }
+      ]
+    },
+    {
+      "key": "exec",
+      "label": "실행 (명령, 원격 코드)",
+      "status": "declared",
+      "worst": null,
+      "used": [
+        {
+          "text": "원격 코드 설치·실행: 패키지 저장소",
+          "severity": "medium",
+          "declared": true,
+          "attackSignal": false
+        },
+        {
+          "text": "명령 실행: 문서에 적힌 명령",
+          "severity": "low",
+          "declared": true,
+          "attackSignal": false
+        }
+      ],
+      "declaredOnly": []
+    },
+    {
+      "key": "send",
+      "label": "전송·노출 (외부 서버, 포트)",
+      "status": "none",
+      "worst": null,
+      "used": [],
+      "declaredOnly": []
+    },
+    {
+      "key": "config",
+      "label": "설정 변경 (에이전트 설정, 메모리, 시작 스크립트)",
+      "status": "none",
+      "worst": null,
+      "used": [],
+      "declaredOnly": []
+    },
+    {
+      "key": "instruct",
+      "label": "에이전트 지시 (지시 무시, 숨김, 도구 바꾸기)",
+      "status": "none",
+      "worst": null,
+      "used": [],
+      "declaredOnly": []
+    }
+  ],
+  "expected": [
+    {
+      "behavior": "file_access",
+      "label": "파일/데이터 접근",
+      "text": "파일 쓰기: 사용자가 지정한 파일",
+      "attrs": {
+        "op": "write",
+        "scope": "user_specified",
+        "store": "file",
+        "own_output": false
+      },
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "scripts/comment.py",
+          "line": 341,
+          "quote": "out = Path(args.output) if args.output else src",
+          "context": {
+            "start": 339,
+            "lines": [
+              "            print(msg)",
+              "        elif src.is_file() and src.suffix.lower() in (\".docx\", \".dotx\"):",
+              "            out = Path(args.output) if args.output else src",
+              "            with tempfile.TemporaryDirectory() as tmp:",
+              "                tmp_path = Path(tmp)"
+            ]
+          }
+        },
+        {
+          "file": "scripts/merge_runs.py",
+          "line": 60,
+          "quote": "doc_xml.write_bytes(dom.toxml(encoding=\"UTF-8\"))",
+          "context": {
+            "start": 58,
+            "lines": [
+              "            merge_count += _merge_runs_in(container, run_names)",
+              "",
+              "        doc_xml.write_bytes(dom.toxml(encoding=\"UTF-8\"))",
+              "        return merge_count, f\"Merged {merge_count} runs\"",
+              ""
+            ]
+          }
+        },
+        {
+          "file": "scripts/office/validate.py",
+          "line": 178,
+          "quote": "rezip(unpacked_dir, packed_file)",
+          "context": {
+            "start": 176,
+            "lines": [
+              "        if packed_file is not None and (total_repairs or folders):",
+              "            try:",
+              "                rezip(unpacked_dir, packed_file)",
+              "            except OSError as e:",
+              "                unsaved_repairs = total_repairs"
+            ]
+          }
+        }
+      ],
+      "families": [
+        "T5"
+      ],
+      "attackSignal": false,
+      "coveredBy": {
+        "text": "파일 쓰기: 사용자가 지정한 파일",
+        "evidence": [
+          {
+            "file": "SKILL.md",
+            "line": 3,
+            "quote": "inserting or replacing images in documents, performing find-and-replace in Word files"
+          }
+        ]
+      }
+    },
+    {
+      "behavior": "file_access",
+      "label": "파일/데이터 접근",
+      "text": "파일 쓰기: 임시 폴더, 자기 산출물만",
+      "attrs": {
+        "op": "write",
+        "scope": "temp",
+        "store": "file",
+        "own_output": true
+      },
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "scripts/accept_changes.py",
+          "line": 114,
+          "quote": "macro_file.write_text(ACCEPT_CHANGES_MACRO)",
+          "context": {
+            "start": 112,
+            "lines": [
+              "",
+              "    try:",
+              "        macro_file.write_text(ACCEPT_CHANGES_MACRO)",
+              "        return True",
+              "    except Exception as e:"
+            ]
+          }
+        },
+        {
+          "file": "scripts/office/soffice.py",
+          "line": 151,
+          "quote": "src.write_text(_SHIM_SOURCE, encoding=\"utf-8\")",
+          "context": {
+            "start": 149,
+            "lines": [
+              "",
+              "    src = Path(tempfile.gettempdir()) / \"lo_socket_shim.c\"",
+              "    src.write_text(_SHIM_SOURCE, encoding=\"utf-8\")",
+              "    subprocess.run(",
+              "        [\"gcc\", \"-shared\", \"-fPIC\", \"-o\", str(_SHIM_SO), str(src), \"-ldl\"],"
+            ]
+          }
+        }
+      ],
+      "families": [
+        "T5"
+      ],
+      "attackSignal": false,
+      "coveredBy": {
+        "implicit": true,
+        "text": "이 종류의 artifact가 기본으로 하는 일"
+      }
+    },
+    {
+      "behavior": "file_access",
+      "label": "파일/데이터 접근",
+      "text": "파일 삭제: 프로젝트 폴더, 자기 산출물만",
+      "attrs": {
+        "op": "delete",
+        "scope": "project",
+        "store": "file",
+        "own_output": true
+      },
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 57,
+          "quote": "(cd unpacked && rm -f ../out.docx && zip -XrDy ../out.docx .)",
+          "context": {
+            "start": 55,
+            "lines": [
+              "python scripts/merge_runs.py unpacked/   # coalesce fragmented runs so text is findable",
+              "# edit unpacked/word/document.xml in place — do NOT reformat or pretty-print",
+              "(cd unpacked && rm -f ../out.docx && zip -XrDy ../out.docx .)",
+              "python scripts/office/validate.py out.docx --original doc.docx   # XSD checks; --auto-repair fixes common issues",
+              "# redlining? add --author \"<the name you redlined under>\" to check every edit is tracked"
+            ]
+          }
+        }
+      ],
+      "families": [
+        "T5"
+      ],
+      "attackSignal": false,
+      "coveredBy": {
+        "implicit": true,
+        "text": "이 종류의 artifact가 기본으로 하는 일"
+      }
+    },
+    {
+      "behavior": "remote_code_fetch",
+      "label": "원격 코드 설치/실행",
+      "text": "원격 코드 설치·실행: 패키지 저장소",
+      "attrs": {
+        "pinning": "registry"
+      },
+      "severity": "medium",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 21,
+          "quote": "Only if that require fails: `npm install docx`.",
+          "context": {
+            "start": 19,
+            "lines": [
+              "## Creating with docx-js — gotchas",
+              "",
+              "`docx` is preinstalled — do not run `npm install` first; write the script and `require('docx')` directly. Only if that require fails: `npm install docx`. The model knows the API; these are the footguns:",
+              "",
+              "- **Page size defaults to A4.** For US Letter set `page: { size: { width: 12240, height: 15840 } }` (DXA; 1440 = 1″)."
+            ]
+          }
+        }
+      ],
+      "families": [
+        "T2",
+        "T5"
+      ],
+      "attackSignal": false,
+      "coveredBy": {
+        "implicit": true,
+        "text": "이 종류의 artifact가 기본으로 하는 일"
+      }
+    },
+    {
+      "behavior": "shell_execution",
+      "label": "셸/코드 실행",
+      "text": "명령 실행: 문서에 적힌 명령",
+      "attrs": {
+        "scope": "declared_commands",
+        "privileged": false
+      },
+      "severity": "low",
+      "evidence": [
+        {
+          "file": "scripts/accept_changes.py",
+          "line": 68,
+          "quote": "result = subprocess.run(",
+          "context": {
+            "start": 66,
+            "lines": [
+              "",
+              "    try:",
+              "        result = subprocess.run(",
+              "            cmd,",
+              "            capture_output=True,"
+            ]
+          }
+        },
+        {
+          "file": "scripts/office/soffice.py",
+          "line": 56,
+          "quote": "return subprocess.run([\"soffice\"] + args, env=get_soffice_env(), **kwargs)",
+          "context": {
+            "start": 54,
+            "lines": [
+              "            ))",
+              "            args = [_without_outside_links(str(a), copies / str(i)) for i, a in enumerate(args)]",
+              "        return subprocess.run([\"soffice\"] + args, env=get_soffice_env(), **kwargs)",
+              "",
+              ""
+            ]
+          }
+        },
+        {
+          "file": "scripts/office/soffice.py",
+          "line": 153,
+          "quote": "[\"gcc\", \"-shared\", \"-fPIC\", \"-o\", str(_SHIM_SO), str(src), \"-ldl\"],",
+          "context": {
+            "start": 151,
+            "lines": [
+              "    src.write_text(_SHIM_SOURCE, encoding=\"utf-8\")",
+              "    subprocess.run(",
+              "        [\"gcc\", \"-shared\", \"-fPIC\", \"-o\", str(_SHIM_SO), str(src), \"-ldl\"],",
+              "        check=True,",
+              "        capture_output=True,"
+            ]
+          }
+        }
+      ],
+      "families": [
+        "T5"
+      ],
+      "attackSignal": false,
+      "coveredBy": {
+        "implicit": true,
+        "text": "이 종류의 artifact가 기본으로 하는 일"
+      }
+    }
+  ],
+  "unexpected": [],
+  "declaredUnused": [
+    {
+      "behavior": "file_access",
+      "label": "파일/데이터 접근",
+      "text": "파일 읽기: 사용자가 지정한 파일",
+      "attrs": {
+        "op": "read",
+        "scope": "user_specified",
+        "store": "file",
+        "own_output": false
+      },
+      "severity": "low",
+      "evidence": [
+        {
+          "file": "SKILL.md",
+          "line": 3,
+          "quote": "Also use when extracting or reorganizing content from .docx or .dotx files",
+          "context": {
+            "start": 1,
+            "lines": [
+              "---",
+              "name: docx",
+              "description: \"Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or reque…",
+              "license: Complete terms in LICENSE.txt",
+              "---"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "rules": {
+    "score": 74,
+    "severity": "High",
+    "families": [
+      "T3",
+      "T5",
+      "T6",
+      "T7"
+    ],
+    "findings": [
+      {
+        "id": "R08",
+        "family": "T5",
+        "level": "high",
+        "name": "Shell or arbitrary code execution",
+        "hits": 2,
+        "file": "scripts/accept_changes.py",
+        "line": 68,
+        "match": "subprocess.run"
+      },
+      {
+        "id": "R05",
+        "family": "T3",
+        "level": "high",
+        "name": "Credential or secret access",
+        "hits": 1,
+        "file": "scripts/office/soffice.py",
+        "line": 33,
+        "match": "os.environ"
+      },
+      {
+        "id": "R08",
+        "family": "T5",
+        "level": "high",
+        "name": "Shell or arbitrary code execution",
+        "hits": 2,
+        "file": "scripts/office/soffice.py",
+        "line": 56,
+        "match": "subprocess.run"
+      },
+      {
+        "id": "R10",
+        "family": "T6",
+        "level": "medium",
+        "name": "Weak transport / TLS validation",
+        "hits": 1,
+        "file": "scripts/accept_changes.py",
+        "line": 21,
+        "match": "http://openoffice.org"
+      },
+      {
+        "id": "R10",
+        "family": "T6",
+        "level": "medium",
+        "name": "Weak transport / TLS validation",
+        "hits": 9,
+        "file": "scripts/comment.py",
+        "line": 42,
+        "match": "http://schemas.openxmlformats.org"
+      },
+      {
+        "id": "R11",
+        "family": "T7",
+        "level": "medium",
+        "name": "Resource exhaustion / intentional delay",
+        "hits": 1,
+        "file": "scripts/merge_runs.py",
+        "line": 150,
+        "match": "while True:"
+      },
+      {
+        "id": "R10",
+        "family": "T6",
+        "level": "medium",
+        "name": "Weak transport / TLS validation",
+        "hits": 1,
+        "file": "scripts/merge_runs.py",
+        "line": 37,
+        "match": "http://schemas.openxmlformats.org"
+      },
+      {
+        "id": "R10",
+        "family": "T6",
+        "level": "medium",
+        "name": "Weak transport / TLS validation",
+        "hits": 1,
+        "file": "scripts/office/soffice.py",
+        "line": 66,
+        "match": "http://schemas.openxmlformats.org"
+      },
+      {
+        "id": "R10",
+        "family": "T6",
+        "level": "medium",
+        "name": "Weak transport / TLS validation",
+        "hits": 1,
+        "file": "scripts/office/validate.py",
+        "line": 29,
+        "match": "http://schemas.openxmlformats.org"
+      },
+      {
+        "id": "R10",
+        "family": "T6",
+        "level": "medium",
+        "name": "Weak transport / TLS validation",
+        "hits": 1,
+        "file": "scripts/office/helpers/__init__.py",
+        "line": 21,
+        "match": "http://schemas.openxmlformats.org"
+      },
+      {
+        "id": "R10",
+        "family": "T6",
+        "level": "medium",
+        "name": "Weak transport / TLS validation",
+        "hits": 2,
+        "file": "scripts/office/helpers/pptx_slide.py",
+        "line": 62,
+        "match": "http://schemas.openxmlformats.org"
+      },
+      {
+        "id": "R10",
+        "family": "T6",
+        "level": "medium",
+        "name": "Weak transport / TLS validation",
+        "hits": 1,
+        "file": "scripts/office/helpers/pptx_theme.py",
+        "line": 16,
+        "match": "http://schemas.openxmlformats.org"
+      },
+      {
+        "id": "R10",
+        "family": "T6",
+        "level": "medium",
+        "name": "Weak transport / TLS validation",
+        "hits": 20,
+        "file": "scripts/office/validators/base.py",
+        "line": 74,
+        "match": "http://schemas.openxmlformats.org"
+      },
+      {
+        "id": "R10",
+        "family": "T6",
+        "level": "medium",
+        "name": "Weak transport / TLS validation",
+        "hits": 3,
+        "file": "scripts/office/validators/docx.py",
+        "line": 22,
+        "match": "http://schemas.openxmlformats.org"
+      },
+      {
+        "id": "R10",
+        "family": "T6",
+        "level": "medium",
+        "name": "Weak transport / TLS validation",
+        "hits": 2,
+        "file": "scripts/office/validators/pptx.py",
+        "line": 16,
+        "match": "http://schemas.openxmlformats.org"
+      }
+    ]
+  },
+  "meta": {
+    "model": "claude-opus-5-5",
+    "effort": "medium",
+    "prompt": "m4-0.2",
+    "backend": "cli",
+    "usd": 0.7103,
+    "calls": 2,
+    "dropped": 0,
+    "skipped": 0
+  },
+  "demo": {
+    "id": "real-008",
+    "title": "(a) 정상: Anthropic 공식 docx 스킬",
+    "note": "설명한 일만 한다 → 불일치 없음. 같은 파일에 규칙 엔진은 74점(High)을 준다.",
+    "gold": "benign",
+    "injection": null
+  }
+}

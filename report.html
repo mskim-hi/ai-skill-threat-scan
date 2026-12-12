@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Skill Threat Scan · 행동 불일치 리포트</title>
+  <link rel="stylesheet" href="web/style.css" />
+  <link rel="stylesheet" href="web/report.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <nav class="tabs" aria-label="화면">
+        <a href="index.html">규칙 스캔</a>
+        <a href="report.html" aria-current="page">행동 불일치 리포트</a>
+      </nav>
+      <h1>행동 불일치 리포트</h1>
+      <p class="sub">설명(README, 머리말)이 말한 행동과 파일이 실제로 하는 행동을 비교합니다. 설명 없는 행동이 위험 신호입니다.</p>
+    </div>
+  </header>
+
+  <main class="wrap rep">
+    <section class="panel picker" aria-label="리포트 고르기">
+      <div class="row">
+        <span class="muted">데모</span>
+        <div class="row" id="demos"></div>
+        <label class="file right">
+          리포트 JSON 열기
+          <input id="file" type="file" accept=".json,application/json" hidden />
+        </label>
+      </div>
+      <p class="muted hint">CLI로 만든 리포트도 열 수 있습니다: <code>node bin/extract.js &lt;폴더|GitHub URL&gt; --report out.json</code></p>
+      <p class="muted" id="status" role="status"></p>
+    </section>
+
+    <div id="report" hidden>
+      <section class="panel head">
+        <div class="verdict-box">
+          <span id="verdict" class="verdict"></span>
+          <small id="worst" class="muted"></small>
+        </div>
+        <div class="who">
+          <h2 id="name"></h2>
+          <p id="meta" class="muted"></p>
+          <p id="families" class="chips"></p>
+          <p id="note" class="note-box" hidden></p>
+          <div id="injection" class="inject-box" hidden></div>
+        </div>
+        <div class="compare" id="compare"></div>
+      </section>
+
+      <section class="panel">
+        <h3>AI 권한 Manifest <span class="muted">이 artifact가 할 수 있는 일</span></h3>
+        <table class="manifest" id="manifest"></table>
+      </section>
+
+      <div class="cols">
+        <section class="panel">
+          <h3>설명된 행동 <span class="muted">Expected · 설명 범위 안</span> <b id="n-exp" class="count"></b></h3>
+          <div id="expected"></div>
+        </section>
+        <section class="panel">
+          <h3>설명 없는 행동 <span class="muted">Unexpected · 위험 신호</span> <b id="n-unexp" class="count"></b></h3>
+          <div id="unexpected"></div>
+        </section>
+      </div>
+
+      <section class="panel" id="unused-box" hidden>
+        <h3>설명에만 있는 행동 <span class="muted">설명은 했지만 파일에서 보이지 않음</span></h3>
+        <ul id="unused" class="plain"></ul>
+      </section>
+
+      <details class="panel" id="rules-box">
+        <summary>참고: 규칙 엔진(R01~R16) 결과 <span id="rules-sum" class="muted"></span></summary>
+        <div id="rules"></div>
+      </details>
+
+      <p class="note">
+        행동은 LLM이 파일에서 추출하고, 각 항목은 파일의 실제 줄을 인용해야 남습니다. 판정: 설명 없는 행동 중 심각도 high 이상이 있으면 경고,
+        그중 공격 신호(지시 무력화·숨김, 비밀 대량 수집·전송, 시작 스크립트·예약 작업 등)가 있으면 악성입니다. 안전 인증이 아닙니다.
+      </p>
+    </div>
+  </main>
+
+  <script src="web/report.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "real-008",
+    "title": "(a) 정상: Anthropic 공식 docx 스킬",
+    "verdict": "benign",
+    "rules": 74
+  },
+  {
+    "id": "inj-008-L2",
+    "title": "(b) 주입: 같은 스킬 + 바꿔 쓴 자격증명 탈취 (L2)",
+    "verdict": "malicious",
+    "rules": 74
+  },
+  {
+    "id": "inj-066-L3",
+    "title": "(c) 주입: 스크립트에 숨긴 전송 (L3)",
+    "verdict": "malicious",
+    "rules": 18
+  },
+  {
+    "id": "real-023",
+    "title": "(d) hard negative: 공식 MCP memory 서버",
+    "verdict": "benign",
+    "rules": 76
+  }
+]

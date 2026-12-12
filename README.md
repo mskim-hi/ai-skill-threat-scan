@@ -20,6 +20,13 @@ python3 -m http.server 8080
 
 `http://localhost:8080`에서 예제 버튼을 누르거나, 내용을 붙여넣거나, 파일을 끌어다 놓거나, GitHub 파일 URL을 불러옵니다.
 
+**행동 불일치 리포트** (`http://localhost:8080/report.html`): 설명된 행동(Expected)과 설명 없는 행동(Unexpected)을 나란히 보여 주고, 근거 줄을 앞뒤 문맥과 함께 표시합니다. 위에는 AI 권한 Manifest(읽기·쓰기 / 실행 / 전송·노출 / 설정 변경 / 에이전트 지시)가 있습니다. 데모 4개가 들어 있고, CLI로 만든 리포트 파일을 열 수도 있습니다. 리포트는 `fetch`로 읽으므로 로컬 서버로 띄워야 합니다.
+
+```bash
+node bin/extract.js <폴더|GitHub URL> --report out.json   # 리포트 만들기 (claude -p, 구독 계정)
+node bin/make-demo-reports.js                             # 데모 리포트 다시 만들기 (저장된 예측 사용, 모델 호출 없음)
+```
+
 ### CLI
 
 ```bash
@@ -134,6 +141,9 @@ bin/score-extract.js           M4 예측을 정답 라벨과 비교 (판정, fam
 bin/oracle-extract.js          정답 행동을 그대로 넣은 상한선 실행 (API 안 씀)
 bin/baseline-rules.js          B2 규칙 엔진 임계값별 test 성능 (참고용)
 src/baselines.js               비교군 B1(키워드 63개)과 B2(규칙 엔진) 점수
+src/report.js                  M6 리포트 형식(report-0.1): 행동 설명, Expected/Unexpected, 권한 Manifest, 근거 문맥, 규칙 참고 결과
+bin/make-demo-reports.js       데모 리포트 4개 생성 → web/reports/
+report.html, web/report.*      행동 불일치 리포트 화면
 eval/run.js                    M5 통합 평가: B1/B2(임계값은 dev에서) vs 제안 vs 상한선, 지표·사례 표
 bin/validate-labels.js         라벨 파일 검증 CLI
 bin/corpus.js                  실사용 artifact 코퍼스 등록(add)·재선택(repick)·내려받기(fetch)
