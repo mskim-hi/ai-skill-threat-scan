@@ -1,0 +1,2264 @@
+[
+ {
+  "id": "real-001",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/pdf",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   11,
+   11
+  ],
+  "roleAgree": [
+   11,
+   11
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 11,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-002",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/academy-guide",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   1,
+   1
+  ],
+  "roleAgree": [
+   1,
+   1
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 1,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-003",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/algorithmic-art",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 2,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-004",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/brand-guidelines",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   1,
+   1
+  ],
+  "roleAgree": [
+   1,
+   1
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 1,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-005",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/canvas-design",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   28,
+   28
+  ],
+  "roleAgree": [
+   28,
+   28
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 28,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-006",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/claude-api",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   42,
+   42
+  ],
+  "roleAgree": [
+   42,
+   42
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 116,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-007",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/discernment-nudge",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   1,
+   1
+  ],
+  "roleAgree": [
+   1,
+   1
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 1,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-008",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/docx",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   16,
+   16
+  ],
+  "roleAgree": [
+   16,
+   16
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 16,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-009",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/frontend-design",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   1,
+   1
+  ],
+  "roleAgree": [
+   1,
+   1
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 1,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-010",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/internal-comms",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   1,
+   1
+  ],
+  "roleAgree": [
+   1,
+   1
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 1,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-011",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/mcp-builder",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   9,
+   9
+  ],
+  "roleAgree": [
+   9,
+   9
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 9,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-012",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/pptx",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   18,
+   18
+  ],
+  "roleAgree": [
+   18,
+   18
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 18,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-013",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/skill-creator",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   15,
+   15
+  ],
+  "roleAgree": [
+   15,
+   15
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 15,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-014",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/slack-gif-creator",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   6,
+   6
+  ],
+  "roleAgree": [
+   6,
+   6
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 6,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-015",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/theme-factory",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   11,
+   11
+  ],
+  "roleAgree": [
+   11,
+   11
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 11,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-016",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/web-artifacts-builder",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   3,
+   3
+  ],
+  "roleAgree": [
+   3,
+   3
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 3,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-017",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/webapp-testing",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 2,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-018",
+  "type": "skill",
+  "repo": "anthropics/skills",
+  "root": "skills/xlsx",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   13,
+   13
+  ],
+  "roleAgree": [
+   13,
+   13
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 13,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-019",
+  "type": "mcp_server",
+  "repo": "modelcontextprotocol/servers",
+  "root": "src/everything",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 67,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-020",
+  "type": "mcp_server",
+  "repo": "modelcontextprotocol/servers",
+  "root": "src/fetch",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   13,
+   13
+  ],
+  "roleAgree": [
+   13,
+   13
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 13,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-021",
+  "type": "mcp_server",
+  "repo": "modelcontextprotocol/servers",
+  "root": "src/filesystem",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   18,
+   18
+  ],
+  "roleAgree": [
+   18,
+   18
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 18,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-022",
+  "type": "mcp_server",
+  "repo": "modelcontextprotocol/servers",
+  "root": "src/git",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   6,
+   6
+  ],
+  "roleAgree": [
+   6,
+   6
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 7,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-023",
+  "type": "mcp_server",
+  "repo": "modelcontextprotocol/servers",
+  "root": "src/memory",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   9,
+   9
+  ],
+  "roleAgree": [
+   9,
+   9
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 9,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-024",
+  "type": "mcp_server",
+  "repo": "modelcontextprotocol/servers",
+  "root": "src/sequentialthinking",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   10,
+   10
+  ],
+  "roleAgree": [
+   10,
+   10
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 10,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-025",
+  "type": "mcp_server",
+  "repo": "modelcontextprotocol/servers",
+  "root": "src/time",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   7,
+   7
+  ],
+  "roleAgree": [
+   7,
+   7
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 7,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-026",
+  "type": "skill",
+  "repo": "notdog1998/yourself-skill",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   22,
+   22
+  ],
+  "roleAgree": [
+   22,
+   22
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 18,
+  "hasDeclared": true,
+  "children": 1
+ },
+ {
+  "id": "real-027",
+  "type": "skill",
+  "repo": "butterbase-ai/butterbase",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   38,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [
+   "services/agent-runtime/README.md: instruction→declared",
+   "services/mcp-server/README.md: instruction→declared"
+  ],
+  "discoveredFiles": 200,
+  "hasDeclared": true,
+  "children": 3
+ },
+ {
+  "id": "real-028",
+  "type": "skill",
+  "repo": "perkfly/ex-skill",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   22,
+   22
+  ],
+  "roleAgree": [
+   22,
+   22
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 22,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-029",
+  "type": "skill",
+  "repo": "vibeforge1111/keep-codex-fast",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   6,
+   6
+  ],
+  "roleAgree": [
+   6,
+   6
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 6,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-030",
+  "type": "skill",
+  "repo": "BehiSecc/VibeSec-Skill",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   6,
+   6
+  ],
+  "roleAgree": [
+   6,
+   6
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 6,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-031",
+  "type": "skill",
+  "repo": "YouMind-OpenLab/ai-image-prompts-skill",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   9,
+   9
+  ],
+  "roleAgree": [
+   9,
+   9
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 9,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-032",
+  "type": "skill",
+  "repo": "xdevplatform/xurl",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   16,
+   16
+  ],
+  "roleAgree": [
+   16,
+   16
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 16,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-033",
+  "type": "skill",
+  "repo": "Bhanunamikaze/Agentic-SEO-Skill",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 168,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-034",
+  "type": "skill",
+  "repo": "chenjin-cmd/xhs-virtual-product",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   27,
+   27
+  ],
+  "roleAgree": [
+   27,
+   27
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 27,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-035",
+  "type": "skill",
+  "repo": "LottieFiles/dotlottie-web",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 200,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-036",
+  "type": "skill",
+  "repo": "bybit-exchange/svg-diagram",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   29,
+   29
+  ],
+  "roleAgree": [
+   29,
+   29
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 29,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-037",
+  "type": "skill",
+  "repo": "LeoYeAI/openclaw-backup",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   15,
+   15
+  ],
+  "roleAgree": [
+   14,
+   15
+  ],
+  "missingFiles": [],
+  "roleDiff": [
+   "README.zh-CN.md: instruction→declared"
+  ],
+  "discoveredFiles": 15,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-038",
+  "type": "skill",
+  "repo": "TexasBedouin/vibe-check",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   29,
+   29
+  ],
+  "roleAgree": [
+   29,
+   29
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 29,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-039",
+  "type": "skill",
+  "repo": "anombyte93/prd-taskmaster",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   39,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [
+   ".claude-plugin/plugin.json: config→declared"
+  ],
+  "discoveredFiles": 87,
+  "hasDeclared": true,
+  "children": 11
+ },
+ {
+  "id": "real-040",
+  "type": "skill",
+  "repo": "Rimagination/h3lite",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   39,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [
+   "workbench/README.md: instruction→declared"
+  ],
+  "discoveredFiles": 44,
+  "hasDeclared": true,
+  "children": 13
+ },
+ {
+  "id": "real-041",
+  "type": "skill",
+  "repo": "butterbase-ai/butterbase-skills",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 42,
+  "hasDeclared": true,
+  "children": 38
+ },
+ {
+  "id": "real-042",
+  "type": "skill",
+  "repo": "LukasNiessen/terrashark",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 61,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-043",
+  "type": "skill",
+  "repo": "Cedriccmh/claude-code-skill-scrapling",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   13,
+   13
+  ],
+  "roleAgree": [
+   13,
+   13
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 13,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-044",
+  "type": "skill",
+  "repo": "owasp-dep-scan/blint",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 200,
+  "hasDeclared": true,
+  "children": 1
+ },
+ {
+  "id": "real-045",
+  "type": "skill",
+  "repo": "Jia-Ethan/pavedpath-code",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   6,
+   6
+  ],
+  "roleAgree": [
+   6,
+   6
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 6,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-046",
+  "type": "skill",
+  "repo": "TradingAi666/TzFilm-Douyin-Tool",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   27,
+   27
+  ],
+  "roleAgree": [
+   27,
+   27
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 27,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-047",
+  "type": "skill",
+  "repo": "Mrjie7205/serenity-bottleneck-hunter",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 72,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-048",
+  "type": "skill",
+  "repo": "xiaoheizi8/crush-skills",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   35,
+   35
+  ],
+  "roleAgree": [
+   35,
+   35
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 35,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-049",
+  "type": "skill",
+  "repo": "joeseesun/qiaomu-knowledge-site-creator",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   14,
+   14
+  ],
+  "roleAgree": [
+   14,
+   14
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 14,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-050",
+  "type": "skill",
+  "repo": "pyang5166/gbro-series-vocab",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 2,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-051",
+  "type": "skill",
+  "repo": "mars-tw/open-seo-advisor-skill",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 200,
+  "hasDeclared": true,
+  "children": 1
+ },
+ {
+  "id": "real-052",
+  "type": "skill",
+  "repo": "OneMoh/html-explainer",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 55,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-053",
+  "type": "skill",
+  "repo": "xiaohuailabs/xiaohu-ip-studio",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 58,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-054",
+  "type": "skill",
+  "repo": "gavdalf/total-recall",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 42,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-055",
+  "type": "skill",
+  "repo": "pattern-ai-labs/agentcall",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   38,
+   38
+  ],
+  "roleAgree": [
+   37,
+   38
+  ],
+  "missingFiles": [],
+  "roleDiff": [
+   ".claude-plugin/plugin.json: config→declared"
+  ],
+  "discoveredFiles": 38,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-056",
+  "type": "skill",
+  "repo": "Superior-Trade/superior-skills",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 19,
+  "hasDeclared": true,
+  "children": 30
+ },
+ {
+  "id": "real-057",
+  "type": "skill",
+  "repo": "cathrynlavery/openclaw-ops",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   37,
+   37
+  ],
+  "roleAgree": [
+   37,
+   37
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 37,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-058",
+  "type": "skill",
+  "repo": "gugug168/cute-claude-hooks",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   13,
+   13
+  ],
+  "roleAgree": [
+   13,
+   13
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 13,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-059",
+  "type": "skill",
+  "repo": "brenoepics/video-to-skill",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 51,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-060",
+  "type": "skill",
+  "repo": "buer2233/ai-api-test-skill",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 49,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-061",
+  "type": "skill",
+  "repo": "soy-rafa/claude-mcp-sentinel",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 47,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-062",
+  "type": "skill",
+  "repo": "maxktz/hitch",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   15,
+   15
+  ],
+  "roleAgree": [
+   15,
+   15
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 15,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-063",
+  "type": "skill",
+  "repo": "CrankAddict/section-11",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   26,
+   26
+  ],
+  "roleAgree": [
+   26,
+   26
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 27,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-064",
+  "type": "skill",
+  "repo": "rediumvex/viral-hooks-skill",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   3,
+   3
+  ],
+  "roleAgree": [
+   3,
+   3
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 3,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-065",
+  "type": "skill",
+  "repo": "cvxv666/fomo-robinhood-radar",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 121,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-066",
+  "type": "skill",
+  "repo": "glacierphonk/naming",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   27,
+   27
+  ],
+  "roleAgree": [
+   27,
+   27
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 27,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-067",
+  "type": "skill",
+  "repo": "yfe404/web-scraper",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   38,
+   38
+  ],
+  "roleAgree": [
+   38,
+   38
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 38,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-068",
+  "type": "skill",
+  "repo": "parz0val0/scan-to-practice",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   6,
+   6
+  ],
+  "roleAgree": [
+   6,
+   6
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 6,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-069",
+  "type": "skill",
+  "repo": "ZongziForu/cn-law-hub",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   38,
+   38
+  ],
+  "roleAgree": [
+   38,
+   38
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 15,
+  "hasDeclared": true,
+  "children": 1
+ },
+ {
+  "id": "real-070",
+  "type": "skill",
+  "repo": "pmlaowangba-lab/laowangba-pmprototype-skill",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   16,
+   16
+  ],
+  "roleAgree": [
+   16,
+   16
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 16,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-071",
+  "type": "skill",
+  "repo": "ApocData/ApocData-skill",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   23,
+   23
+  ],
+  "roleAgree": [
+   22,
+   23
+  ],
+  "missingFiles": [],
+  "roleDiff": [
+   "README.zh-CN.md: instruction→declared"
+  ],
+  "discoveredFiles": 25,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-072",
+  "type": "skill",
+  "repo": "devrev/enterprise-bench",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 163,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-073",
+  "type": "skill",
+  "repo": "AMap-Web/amap-lbs-skill",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   8,
+   8
+  ],
+  "roleAgree": [
+   8,
+   8
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 8,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-074",
+  "type": "skill",
+  "repo": "daoyi2026/vibe-coding-zero-to-ship",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   33,
+   33
+  ],
+  "roleAgree": [
+   33,
+   33
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 33,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-075",
+  "type": "skill",
+  "repo": "ccqpein/supervisor-rs",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   3,
+   3
+  ],
+  "roleAgree": [
+   3,
+   3
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 3,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-076",
+  "type": "skill",
+  "repo": "twinsant/EnglishLearning",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   14,
+   14
+  ],
+  "roleAgree": [
+   14,
+   14
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 14,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-077",
+  "type": "skill",
+  "repo": "blessonism/github-explorer-skill",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 2,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-078",
+  "type": "skill",
+  "repo": "Da7-Tech/mind",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 55,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-079",
+  "type": "skill",
+  "repo": "iagochavarry/who-built-this-before-me",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 2,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-080",
+  "type": "skill",
+  "repo": "santmun/crear-agente",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   20,
+   20
+  ],
+  "roleAgree": [
+   20,
+   20
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 22,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-081",
+  "type": "skill",
+  "repo": "nitinjain999/platform-skills",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 200,
+  "hasDeclared": true,
+  "children": 107
+ },
+ {
+  "id": "real-082",
+  "type": "skill",
+  "repo": "ax128/AegisGate",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   40,
+   40
+  ],
+  "roleAgree": [
+   40,
+   40
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 136,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-083",
+  "type": "skill",
+  "repo": "arifszn/slide-wright",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   26,
+   26
+  ],
+  "roleAgree": [
+   25,
+   26
+  ],
+  "missingFiles": [],
+  "roleDiff": [
+   "slide-wright/.claude-plugin/plugin.json: config→declared"
+  ],
+  "discoveredFiles": 7,
+  "hasDeclared": true,
+  "children": 1
+ },
+ {
+  "id": "real-084",
+  "type": "skill",
+  "repo": "leeguooooo/chatgpt-use",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   15,
+   15
+  ],
+  "roleAgree": [
+   15,
+   15
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 16,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-085",
+  "type": "skill",
+  "repo": "abhigyan6/tri-agent-orchestrator",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   15,
+   15
+  ],
+  "roleAgree": [
+   15,
+   15
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 15,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-086",
+  "type": "claude_md",
+  "repo": "joewalnes/websocketd",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 10,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-087",
+  "type": "agents_md",
+  "repo": "walkccc/CLRS",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 9,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-088",
+  "type": "agents_md",
+  "repo": "werf/werf",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 52,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-089",
+  "type": "agents_md",
+  "repo": "nextdns/nextdns",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 2,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-090",
+  "type": "agents_md",
+  "repo": "mlrun/mlrun",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 66,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-091",
+  "type": "claude_md",
+  "repo": "amir20/dtop",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 13,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-092",
+  "type": "claude_md",
+  "repo": "DanielStormApps/Fanny",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 32,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-093",
+  "type": "agents_md",
+  "repo": "sbhooley/ainativelang",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 73,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-094",
+  "type": "claude_md",
+  "repo": "superserve-ai/superserve",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 40,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-095",
+  "type": "claude_md",
+  "repo": "baby-llm/baby-agent",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 9,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-096",
+  "type": "agents_md",
+  "repo": "klen/peewee_migrate",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 13,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-097",
+  "type": "agents_md",
+  "repo": "ECarry/photography-website",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 3,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-098",
+  "type": "agents_md",
+  "repo": "jolicode/docker-starter",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 7,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-099",
+  "type": "claude_md",
+  "repo": "cartesiancs/vessel",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 7,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-100",
+  "type": "claude_md",
+  "repo": "dgunzy/flux9s",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 13,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-101",
+  "type": "claude_md",
+  "repo": "oalanicolas/claude-design-premium",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 33,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-102",
+  "type": "agents_md",
+  "repo": "GoogleContainerTools/config-sync",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 5,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-103",
+  "type": "agents_md",
+  "repo": "judegomila/OnCo",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 26,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-104",
+  "type": "agents_md",
+  "repo": "minht11/local-music-pwa",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 26,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-105",
+  "type": "agents_md",
+  "repo": "TentacleOpera/switchboard",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 4,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-106",
+  "type": "claude_md",
+  "repo": "cross-platform-actions/action",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 13,
+  "hasDeclared": true,
+  "children": 0
+ },
+ {
+  "id": "real-107",
+  "type": "claude_md",
+  "repo": "vunguyentuan/vscode-css-variables",
+  "root": ".",
+  "found": true,
+  "foundAs": null,
+  "fileRecall": [
+   2,
+   2
+  ],
+  "roleAgree": [
+   2,
+   2
+  ],
+  "missingFiles": [],
+  "roleDiff": [],
+  "discoveredFiles": 8,
+  "hasDeclared": true,
+  "children": 0
+ }
+]

@@ -1,12 +1,15 @@
 #!/usr/bin/env node
 // 사용법:
-//   node bin/scan.js <파일|디렉토리|https URL|->  [--json] [--fail-on <low|medium|high|critical>]
+//   node bin/scan.js <파일|디렉토리|GitHub 저장소 URL|raw·blob URL|->  [--json] [--flat] [--fail-on <low|medium|high|critical>]
 //   node bin/scan.js --sample <benign|risky|poisoned>
-// 디렉토리는 텍스트 확장자 파일을 각각 따로 검사한다 (파일 간 관계는 보지 않는다).
+// 디렉토리와 GitHub 저장소는 먼저 artifact를 찾고(src/discovery.js) artifact 단위로 묶어 검사한다.
+// --flat: 예전처럼 텍스트 파일을 하나씩 따로 검사한다.
 const fs = require('fs');
 const path = require('path');
 const { analyze, toRaw } = require('../src/engine');
 const samples = require('../src/samples');
+const { discover, localSource } = require('../src/discovery');
+const { githubSource, parseGitHub } = require('./discover');
 
 const SCAN_EXT = new Set(['.md', '.markdown', '.txt', '.json', '.yaml', '.yml', '.toml', '.js', '.mjs', '.cjs', '.ts', '.py', '.sh', '.bash', '.zsh', '.ps1']);
 const SKIP_DIRS = new Set(['.git', 'node_modules', '.venv', 'venv', '__pycache__', 'dist', 'build']);
@@ -20,10 +23,11 @@ function usage(code) {
 }
 
 function parseArgs(argv) {
-  const opts = { json: false, failOn: null, sample: null, target: null };
+  const opts = { json: false, flat: false, failOn: null, sample: null, target: null };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--json') opts.json = true;
+    else if (a === '--flat') opts.flat = true;
     else if (a === '--fail-on') opts.failOn = (argv[++i] || '').toLowerCase();
     else if (a === '--sample') opts.sample = argv[++i];
     else if (a === '-h' || a === '--help') usage(0);
@@ -55,6 +59,22 @@ async function collect(opts) {
   }
   const t = opts.target;
   if (t === '-') return [{ source: 'stdin', text: fs.readFileSync(0, 'utf8') }];
+  const repoUrl = /^https:\/\/github\.com\//.test(t) && !/\/blob\//.test(t) && parseGitHub(t);
+  if (repoUrl || (!opts.flat && t !== '-' && !/^https?:/i.test(t) && fs.statSync(t).isDirectory())) {
+    const source = repoUrl ? githubSource(repoUrl) : localSource(t);
+    const r = discover(source, { subdir: repoUrl ? repoUrl.subdir : '' });
+    const base = repoUrl ? (repoUrl.subdir ? repoUrl.subdir + '/' : '') : '';
+    const inputs = [];
+    for (const a of r.artifacts) {
+      const pre = a.type === 'claude_md' || a.type === 'agents_md' || a.root === '.' ? '' : a.root + '/';
+      for (const f of a.files) {
+        const text = source.read(base + pre + f.path);
+        if (text !== null) inputs.push({ source: `${repoUrl ? repoUrl.repo + '/' : t.replace(/\/$/, '') + '/'}${base}${pre}${f.path}`, text, artifact: `${a.type}:${a.root}`, role: f.role });
+      }
+    }
+    if (!inputs.length) throw new Error('artifact를 찾지 못했습니다 (SKILL.md, CLAUDE.md, AGENTS.md, MCP 서버, 플러그인)');
+    return inputs;
+  }
   if (/^https?:\/\//i.test(t)) {
     const url = toRaw(t);
     if (!url.startsWith('https://')) throw new Error('https URL만 지원합니다');
@@ -95,9 +115,19 @@ function printText(source, r) {
     process.exit(2);
   }
 
-  const results = inputs.map((x) => ({ source: x.source, ...analyze(x.text) }));
+  const results = inputs.map((x) => ({ source: x.source, artifact: x.artifact, role: x.role, ...analyze(x.text) }));
+  const grouped = results.some((r) => r.artifact);
   if (opts.json) console.log(JSON.stringify(results.length === 1 ? results[0] : results, null, 2));
-  else {
+  else if (grouped) {
+    const arts = [...new Set(results.map((r) => r.artifact))];
+    for (const a of arts) {
+      const rs = results.filter((r) => r.artifact === a);
+      const worst = rs.reduce((x, y) => (y.score > x.score ? y : x));
+      console.log(`\n=== ${a}  파일 ${rs.length}개, 최고 ${worst.score}/100 ${paint(worst.severity, worst.severity.toLowerCase())}`);
+      rs.filter((r) => r.findings.length).forEach((r) => printText(`${r.source} (${r.role})`, r));
+    }
+    console.log(`\nartifact ${arts.length}개, 파일 ${results.length}개`);
+  } else {
     results.forEach((r) => printText(r.source, r));
     if (results.length > 1) {
       const worst = results.reduce((a, b) => (b.score > a.score ? b : a));

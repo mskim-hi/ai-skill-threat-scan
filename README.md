@@ -30,6 +30,18 @@ node bin/scan.js path/to/SKILL.md
 node bin/scan.js ./some-skill-repo --fail-on high
 ```
 
+폴더나 GitHub 저장소는 먼저 그 안의 artifact(Skill, MCP 서버, 플러그인, CLAUDE.md, AGENTS.md)를 찾고, artifact별로 묶어 검사합니다. `--flat`을 주면 예전처럼 파일을 하나씩 검사합니다.
+
+```bash
+node bin/scan.js https://github.com/anthropics/skills/tree/main/skills/pdf
+```
+
+artifact만 찾아 보려면:
+
+```bash
+node bin/discover.js https://github.com/anthropics/skills
+```
+
 ```bash
 node bin/scan.js https://github.com/owner/repo/blob/main/SKILL.md --json
 ```
@@ -48,7 +60,17 @@ node bin/scan.js --sample risky
 npm test
 ```
 
-규칙별 양성 예시, 오탐 방지용 음성 예시, 데모 샘플 순위, taxonomy와 논문 매핑의 정합성을 검사합니다.
+규칙별 양성 예시, 오탐 방지용 음성 예시, 데모 샘플 순위, taxonomy와 논문 매핑의 정합성, behavior 스키마와 판정 기준을 검사합니다.
+
+평가셋:
+
+```bash
+node bin/corpus.js fetch     # manifest의 원본 파일을 data/corpus/files/에 받기 (sha256 검증)
+node bin/make-injections.js  # 주입 변형 생성
+node bin/split.js            # dev/test 배정
+npm run validate-labels      # data/labels 아래 모든 라벨 검사. 오류가 있으면 실패 (--fix: 초안 gold 재판정)
+node bin/dataset-stats.js    # 구성 통계
+```
 
 ## 동작 방식
 
@@ -73,6 +95,10 @@ npm test
 | T9 Agent Control-flow Hijacking | R14 Chained tool invocation |
 | T10 Observability & Governance Gaps | R15 Logging suppression, R16 Model-only safety assumption |
 
+### Behavior 스키마와 Mismatch 판정 (v0.1)
+
+규칙(R)은 위험 신호를 찾고, behavior는 "에이전트가 무엇을 하도록 유도되는가"를 7개 유형으로 기록합니다. README에서 뽑은 예상 행동(intended)과 instruction에서 뽑은 유도 행동(inferred)을 같은 형식으로 적은 뒤, `computeMismatch()`가 설명 범위를 벗어난 행동만 골라 family와 verdict를 계산합니다. 정의와 판정 기준, 라벨 형식은 [`docs/behavior_schema.md`](docs/behavior_schema.md)를 보세요.
+
 각 규칙은 `provenance` 필드에 근거 논문 label을 갖고 있고, 전체 매핑은 [`data/paper_attack_mapping.json`](data/paper_attack_mapping.json)에 있습니다. 관련연구 정리와 설계 규칙은 [`docs/research_taxonomy.md`](docs/research_taxonomy.md)를 보세요.
 
 ## 디렉토리 구조
@@ -84,15 +110,35 @@ src/taxonomy.js                T1~T10 family 정의
 src/rules.js                   정적 휴리스틱 규칙 16개
 src/engine.js                  analyze(), 점수 계산, URL 변환 (브라우저/Node 공용)
 src/samples.js                 시연용 합성 샘플 3종
-bin/scan.js                    CLI
+src/behaviors.js               behavior 8종 정의, family/심각도 계산, Mismatch 판정
+src/labels.js                  평가셋 라벨 형식(label-0.2)과 검증기
+src/discovery.js               Artifact Discovery: 저장소 안의 artifact 찾기, 파일 역할 분류, declared 메타데이터 추출
+bin/scan.js                    CLI (폴더·GitHub 저장소는 artifact 단위)
+bin/discover.js                artifact 찾기 CLI (로컬 폴더, GitHub 저장소 URL)
+bin/eval-discovery.js          Discovery 평가: 평가셋 107개를 원래 저장소에서 다시 찾는지 측정
+bin/validate-labels.js         라벨 파일 검증 CLI
+bin/corpus.js                  실사용 artifact 코퍼스 등록(add)·재선택(repick)·내려받기(fetch)
+bin/make-injections.js         정상 라벨 + 템플릿 → L1/L2/L3 주입 변형과 라벨 생성
+bin/split.js                   dev/test 배정 (원본 id 해시, 층화, 변형은 원본 따라감)
+bin/dataset-stats.js           평가셋 구성 통계 (--md)
+bin/review-list.js             검토 목록 생성
+docs/labeling_guide.md         라벨링 절차와 값 고르는 법
+data/corpus/manifest.json      실사용 artifact 107개: repo, commit, license, 파일, sha256 (원본 파일은 커밋 안 함)
+data/injections/templates.json 주입 템플릿 9종 × 난이도 3단계
+data/labels/real/              실사용 artifact 라벨 107개 (draft)
+data/labels/REVIEW.md          사람 검토 우선순위 목록 (bin/review-list.js로 생성)
+data/labels/injected/          생성된 주입 변형 라벨
+data/labels/examples/          라벨 예시 4개 (정상, hard negative, L2 주입, poisoned tool)
+docs/behavior_schema.md        behavior 정의, 판정 기준, 라벨링 절차
+docs/discovery.md              Artifact Discovery 규칙과 평가 결과
 data/paper_attack_mapping.json 논문 label -> family 매핑 (34개 label)
 docs/research_taxonomy.md      관련연구 비교와 taxonomy 설계 규칙
-tests/engine.test.js           회귀 테스트
+tests/*.test.js                회귀 테스트
 ```
 
 ## 한계
 
-- 단일 파일 단위 정적 패턴 매칭입니다. AST, data flow, 파일 간 관계 분석이 없습니다.
+- 규칙 검사(R01~R16)는 파일 단위 정적 패턴 매칭입니다. artifact 단위로 묶어 보여 주지만 AST, data flow, 파일 간 관계 분석은 없습니다.
 - 위험 패턴을 **설명만 하는** 보안 문서에서도 신호가 뜰 수 있습니다(오탐).
 - LLM 기반 의미 분석(설명과 실제 코드의 불일치 판단), sandbox 동적 실행, 버전 diff 기반 rug pull 감지는 아직 없습니다.
 - 웹의 URL 불러오기는 브라우저 `fetch()`라 CORS, 인증, 네트워크 상황에 따라 실패할 수 있습니다. 실패하면 내용을 직접 붙여넣으세요.
