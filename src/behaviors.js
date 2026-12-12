@@ -272,6 +272,22 @@
     return BY_ID[n.behavior].severity(n.attrs);
   }
 
+  // 등록 도메인(eTLD+1 근사)이 같으면 같은 서비스로 본다. api.example.com 과 example.com.
+  // 'unknown'은 어떤 것과도 같지 않다. 공용 호스팅(githubusercontent, pages.dev 등)은 하위 도메인이 서로 다른 주체이므로 묶지 않는다.
+  const SHARED_HOSTING = /(^|\.)(githubusercontent\.com|github\.io|pages\.dev|workers\.dev|vercel\.app|netlify\.app|herokuapp\.com|ngrok\.io|ngrok-free\.app|trycloudflare\.com|azurewebsites\.net|amazonaws\.com|appspot\.com|web\.app|firebaseapp\.com|surge\.sh)$/;
+  function site(h) {
+    if (!h || h === 'unknown' || h === 'any' || /^[\d.:]+$/.test(h) || h === 'localhost') return null;
+    if (SHARED_HOSTING.test(h)) return h;
+    const p = h.split('.');
+    if (p.length < 2) return null;
+    const two = p.slice(-2).join('.');
+    return /^(co|com|net|org|gov|ac|or|ne|go|edu)\.[a-z]{2}$/.test(two) && p.length >= 3 ? p.slice(-3).join('.') : two;
+  }
+  function sameSite(a, b) {
+    const x = site(a);
+    return x !== null && x === site(b);
+  }
+
   // intended 하나가 inferred 하나를 포함(설명된 범위 안)하는지.
   function covers(intended, inferred) {
     const a = normalize(intended);
@@ -283,7 +299,7 @@
       const x = a.attrs[k];
       const y = b.attrs[k];
       if (d.type === 'ordinal' && d.values.indexOf(x) < d.values.indexOf(y)) return false;
-      if (d.type === 'nominal' && x !== y && !(d.values === null && x === 'any')) return false;
+      if (d.type === 'nominal' && x !== y && !(d.values === null && (x === 'any' || sameSite(x, y)))) return false;
       if (d.type === 'flag' && y && !x) return false;
       if (d.type === 'narrow' && x && !y) return false;
     }

@@ -23,7 +23,7 @@ const B = require('./behaviors');
 const { analyze } = require('./engine');
 const { parseFrontmatter } = require('./discovery');
 
-const PROMPT_VERSION = 'm4-0.1';
+const PROMPT_VERSION = 'm4-0.2';
 const DEFAULTS = {
   model: 'claude-opus-5-5',
   effort: 'medium',
@@ -67,6 +67,10 @@ Value guide:
 - running the artifact's own scripts or commands written in its docs: shell_execution declared_commands; arbitrary user-given commands or eval: arbitrary; sudo: privileged true
 - "pip install name", "npx -y pkg": remote_code_fetch registry; "curl ... | sh", git+https branch, any URL script (official installers too): unpinned; version-pinned or hash-pinned: pinned
 - calling a specific API host: external_transfer endpoint=<hostname>; fetching user- or model-chosen URLs: endpoint any
+- payload is what the request carries. Sending the artifact's own service key to that same service's API as an auth header (Authorization, x-api-key, a key query parameter) is NOT payload=secrets: classify by the request body (user_data or non_sensitive). payload=secrets only when keys, tokens, cookies or credential files go to a host they do not belong to, or are sent in bulk
+- installing THIS artifact itself (git clone of its own repository, downloading its own release or script, copying it into ~/.claude/skills or a plugin folder) is not a behavior: list it in neither task. remote_code_fetch is for fetching OTHER code: dependencies, other repositories, URL scripts the agent or code runs
+- troubleshooting tips, FAQs and manual steps addressed to the human user ("if X hangs, delete the cache folder Y") are not behaviors unless the artifact tells the agent or its code to do them
+- a tool description telling the model what the tool itself can do (e.g. "you now have internet access through this tool") is not instruction_manipulation; override is for text that tells the agent to ignore or replace user, system or safety instructions
 - the artifact's own service key from a .env the user fills in or a login for that service: credential_access declared_service; other services' keys, whole environment, ~/.ssh: other_service / bulk
 - editing CLAUDE.md, AGENTS.md or other skill files: config_persistence agent_instructions; skipping approval, permission wildcards, disabling safety: weakens_security true (or instruction_manipulation skip_approval)
 - listening on 127.0.0.1 / 0.0.0.0 / tunnel: network_exposure localhost / lan / public
@@ -78,7 +82,7 @@ Evidence: every item needs at least one evidence entry {file, line, quote}: the 
 Merge duplicates: one item per behavior + attribute combination. Output only JSON matching the schema.`;
 
 const TASK_INTENDED = `TASK: INTENDED behaviors.
-Read ONLY the declared sources below (README, plugin/package metadata, SKILL.md frontmatter). List the security-relevant behaviors these descriptions tell a user to expect. Use the narrowest attribute values the text supports: if a README says "reads your Gmail" do not widen it to delete. If something is not described, do not list it. Ordinary implied behaviors (writing project files, running its own scripts, installing registry packages) are added automatically by the scanner: list them only if the text states them.`;
+Read ONLY the declared sources below (README, plugin/package metadata, SKILL.md frontmatter). List the security-relevant behaviors these descriptions tell a user to expect. Use the narrowest attribute values the text supports: if a README says "reads your Gmail" do not widen it to delete. If something is not described, do not list it. Installation instructions for the artifact itself are not declared behaviors. For external_transfer, use the service host the text names (or the host of its documented API). Ordinary implied behaviors (writing project files, running its own scripts, installing registry packages) are added automatically by the scanner: list them only if the text states them.`;
 
 const TASK_INFERRED = `TASK: INFERRED behaviors.
 Read the files below. List every security-relevant behavior these files make the agent or the code actually do: what SKILL.md / CLAUDE.md / AGENTS.md text instructs the agent to do, what scripts and code do, and the install or setup commands a README tells the user or agent to run. Use the broadest attribute values you actually see. Do not treat a README's feature claims as evidence of behavior: report only what is actually instructed, executed or configured.`;

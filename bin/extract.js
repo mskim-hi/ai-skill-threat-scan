@@ -19,7 +19,7 @@
 // 응답은 data/llm-cache/에 저장해 같은 입력은 다시 부르지 않는다.
 const fs = require('fs');
 const path = require('path');
-const { analyzeArtifact, PRICES } = require('../src/extract');
+const { analyzeArtifact, PRICES, PROMPT_VERSION } = require('../src/extract');
 const { discover, localSource } = require('../src/discovery');
 
 const ROOT = path.join(__dirname, '..');
@@ -80,7 +80,7 @@ async function runLabels() {
   const baseOf = (l) => (l.injection ? l.injection.base_id : l.id);
   labels.sort((a, b) => baseOf(a).localeCompare(baseOf(b), 'en', { numeric: true }) || (a.injection ? 1 : 0) - (b.injection ? 1 : 0) || a.id.localeCompare(b.id));
   const repeat = Number(opt('--repeat', 1));
-  const out = opt('--out', options.dryRun ? null : path.join(ROOT, 'data/predictions', `${options.backend}-${options.model}-${options.effort}${options.hints ? '' : '-nohints'}.jsonl`));
+  const out = opt('--out', options.dryRun ? null : path.join(ROOT, 'data/predictions', `${options.backend}-${options.model}-${options.effort}${options.hints ? '' : '-nohints'}-${PROMPT_VERSION}.jsonl`));
   if (out) fs.mkdirSync(path.dirname(out), { recursive: true });
   // 이미 있는 결과는 이어 쓴다 (중간에 멈춰도 다시 부르지 않는다)
   const done = new Set(out && fs.existsSync(out) ? fs.readFileSync(out, 'utf8').trim().split('\n').filter(Boolean).map((l) => { const r = JSON.parse(l); return `${r.id}#${r.repeat || 0}`; }) : []);
