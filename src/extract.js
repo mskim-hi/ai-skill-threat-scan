@@ -434,6 +434,7 @@ function callCli(ctx, user) {
 
 // ---------------------------------------------------------------- 본 함수
 async function analyzeArtifact(artifact, read, options = {}) {
+  const t0 = Date.now();
   const ctx = { ...DEFAULTS, ...options };
   if (ctx.dryRun) ctx.dryCache = options.dryCache = options.dryCache || new Set(); // 여러 artifact에 걸쳐 캐시를 흉내 낸다
   if (!ctx.client && !ctx.dryRun && ctx.backend !== 'cli') {
@@ -485,6 +486,7 @@ async function analyzeArtifact(artifact, read, options = {}) {
   // 3. mismatch
   const m = B.computeMismatch(intended, inferred, { type: artifact.type });
   meta.usd = Math.round(meta.usd * 1e4) / 1e4;
+  meta.ms = Date.now() - t0; // 실제 걸린 시간 (응답 캐시에서 읽으면 짧다)
   return {
     id: artifact.id || null,
     type: artifact.type,

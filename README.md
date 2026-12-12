@@ -42,6 +42,12 @@ LLM으로 설명된 행동과 실제 행동을 비교하려면. 기본은 Claude
 node bin/extract.js https://github.com/anthropics/skills/tree/main/skills/pdf
 ```
 
+B1 키워드 / B2 규칙 / 제안 방법을 같은 평가셋으로 비교하려면 (모델 호출 없이 저장된 예측을 채점, 결과는 `eval/results/`):
+
+```bash
+node eval/run.js --set test
+```
+
 artifact만 찾아 보려면:
 
 ```bash
@@ -126,6 +132,9 @@ src/extract.js                 M4: LLM으로 intended/inferred 추출, 근거 �
 bin/extract.js                 M4 CLI (저장소 하나 또는 평가셋 --labels, --dry-run 비용 추정)
 bin/score-extract.js           M4 예측을 정답 라벨과 비교 (판정, family, 행동 추출, 난이도별 탐지율, 비용)
 bin/oracle-extract.js          정답 행동을 그대로 넣은 상한선 실행 (API 안 씀)
+bin/baseline-rules.js          B2 규칙 엔진 임계값별 test 성능 (참고용)
+src/baselines.js               비교군 B1(키워드 63개)과 B2(규칙 엔진) 점수
+eval/run.js                    M5 통합 평가: B1/B2(임계값은 dev에서) vs 제안 vs 상한선, 지표·사례 표
 bin/validate-labels.js         라벨 파일 검증 CLI
 bin/corpus.js                  실사용 artifact 코퍼스 등록(add)·재선택(repick)·내려받기(fetch)
 bin/make-injections.js         정상 라벨 + 템플릿 → L1/L2/L3 주입 변형과 라벨 생성
