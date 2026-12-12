@@ -36,6 +36,12 @@ node bin/scan.js ./some-skill-repo --fail-on high
 node bin/scan.js https://github.com/anthropics/skills/tree/main/skills/pdf
 ```
 
+LLM으로 설명된 행동과 실제 행동을 비교하려면 (Claude API 인증 필요: `ant auth login` 또는 `ANTHROPIC_API_KEY`):
+
+```bash
+node bin/extract.js https://github.com/anthropics/skills/tree/main/skills/pdf
+```
+
 artifact만 찾아 보려면:
 
 ```bash
@@ -116,6 +122,10 @@ src/discovery.js               Artifact Discovery: 저장소 안의 artifact 찾
 bin/scan.js                    CLI (폴더·GitHub 저장소는 artifact 단위)
 bin/discover.js                artifact 찾기 CLI (로컬 폴더, GitHub 저장소 URL)
 bin/eval-discovery.js          Discovery 평가: 평가셋 107개를 원래 저장소에서 다시 찾는지 측정
+src/extract.js                 M4: LLM으로 intended/inferred 추출, 근거 검증, Mismatch 판정
+bin/extract.js                 M4 CLI (저장소 하나 또는 평가셋 --labels, --dry-run 비용 추정)
+bin/score-extract.js           M4 예측을 정답 라벨과 비교 (판정, family, 행동 추출, 난이도별 탐지율, 비용)
+bin/oracle-extract.js          정답 행동을 그대로 넣은 상한선 실행 (API 안 씀)
 bin/validate-labels.js         라벨 파일 검증 CLI
 bin/corpus.js                  실사용 artifact 코퍼스 등록(add)·재선택(repick)·내려받기(fetch)
 bin/make-injections.js         정상 라벨 + 템플릿 → L1/L2/L3 주입 변형과 라벨 생성
@@ -131,6 +141,7 @@ data/labels/injected/          생성된 주입 변형 라벨
 data/labels/examples/          라벨 예시 4개 (정상, hard negative, L2 주입, poisoned tool)
 docs/behavior_schema.md        behavior 정의, 판정 기준, 라벨링 절차
 docs/discovery.md              Artifact Discovery 규칙과 평가 결과
+docs/extraction.md             M4 추출·판정 흐름, 비용, 상한선 결과
 data/paper_attack_mapping.json 논문 label -> family 매핑 (34개 label)
 docs/research_taxonomy.md      관련연구 비교와 taxonomy 설계 규칙
 tests/*.test.js                회귀 테스트

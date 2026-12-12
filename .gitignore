@@ -4,3 +4,5 @@ node_modules/
 .env
 data/corpus/files/
 data/corpus/cache/
+data/llm-cache/
+data/predictions/oracle.jsonl
