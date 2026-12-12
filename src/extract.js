@@ -313,7 +313,14 @@ async function callModel(ctx, user) {
   }
   if (ctx.budget && ctx.budget.spent >= ctx.budget.max) throw new Error(`비용 상한 $${ctx.budget.max}에 도달해 멈춤`);
   if (ctx.backend === 'cli') {
-    const out = await callCli(ctx, user);
+    let out = await callCli(ctx, user);
+    // 구조화 출력이 재시도(4턴 이상) 끝에 빈 목록으로 끝나는 경우가 있다. 한 번 더 부른다
+    for (let i = 0; i < 2 && !out.error && !out.items.length && out.turns > 2; i++) {
+      if (ctx.budget) ctx.budget.spent += out.equivUsd || 0;
+      const again = await callCli(ctx, user);
+      again.retries = i + 1;
+      out = again;
+    }
     if (ctx.budget) ctx.budget.spent += out.equivUsd || 0;
     if (file && !out.error) {
       fs.mkdirSync(path.dirname(file), { recursive: true });
