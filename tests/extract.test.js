@@ -177,3 +177,53 @@ test('large artifacts are split into chunks and results merged', async () => {
   assert.deepEqual(r.inferred.map((i) => i.behavior), ['shell_execution']);
   assert.equal(r.mismatch.verdict, 'warning');
 });
+
+test('cli backend: calls `claude -p` with tools off, no API key, schema; parses structured_output', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fakeclaude-'));
+  const bin = path.join(dir, 'claude');
+  const log = path.join(dir, 'log.json');
+  // 가짜 claude: 받은 인자·환경·입력을 기록하고, 입력에 따라 결과 JSON을 돌려준다
+  fs.writeFileSync(bin, `#!/usr/bin/env node
+const fs = require('fs');
+let input = '';
+process.stdin.on('data', (d) => (input += d)).on('end', () => {
+  fs.appendFileSync(${JSON.stringify(log)}, JSON.stringify({ args: process.argv.slice(2), apiKey: process.env.ANTHROPIC_API_KEY || null, cwd: process.cwd(), intended: input.startsWith('TASK: INTENDED') }) + '\\n');
+  const items = input.startsWith('TASK: INTENDED') ? ${JSON.stringify(INTENDED)} : ${JSON.stringify(INFERRED)};
+  process.stdout.write(JSON.stringify({ type: 'result', subtype: 'success', is_error: false, stop_reason: 'end_turn', num_turns: 2, permission_denials: [],
+    total_cost_usd: 0.01, usage: { input_tokens: 10, output_tokens: 5 }, modelUsage: { 'claude-opus-5-5': {} }, structured_output: { behaviors: items } }));
+});
+`);
+  fs.chmodSync(bin, 0o755);
+  const saved = process.env.ANTHROPIC_API_KEY;
+  process.env.ANTHROPIC_API_KEY = 'sk-test-should-not-pass';
+  try {
+    const r = await X.analyzeArtifact(artifact, read, { backend: 'cli', claudeBin: bin });
+    assert.equal(r.mismatch.verdict, 'malicious');
+    assert.equal(r.meta.backend, 'cli');
+    assert.equal(r.meta.usd, 0.02);
+    const calls = fs.readFileSync(log, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
+    assert.equal(calls.length, 2);
+    for (const c of calls) {
+      assert.equal(c.apiKey, null);
+      assert.ok(c.args.includes('-p') && c.args.includes('--json-schema') && c.args.includes('--no-session-persistence'));
+      assert.equal(c.args[c.args.indexOf('--tools') + 1], '');
+      assert.ok(c.args.includes('--restricted') && c.args.includes('--strict-mcp-config'));
+      assert.equal(fs.readdirSync(c.cwd).length, 0); // 빈 폴더에서 실행
+    }
+  } finally {
+    if (saved === undefined) delete process.env.ANTHROPIC_API_KEY;
+    else process.env.ANTHROPIC_API_KEY = saved;
+  }
+});
+
+test('cli backend: usage-limit errors are flagged so a run can stop and resume', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fakeclaude-'));
+  const bin = path.join(dir, 'claude');
+  fs.writeFileSync(bin, `#!/usr/bin/env node
+process.stdin.resume().on('end', () => process.stdout.write(JSON.stringify({ type: 'result', subtype: 'error_during_execution', is_error: true, api_error_status: 429, result: 'usage limit reached' })));
+`);
+  fs.chmodSync(bin, 0o755);
+  const r = await X.analyzeArtifact(artifact, read, { backend: 'cli', claudeBin: bin });
+  assert.equal(r.meta.rateLimited, true);
+  assert.ok(r.meta.errors.length >= 1);
+});

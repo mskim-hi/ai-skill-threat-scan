@@ -36,7 +36,7 @@ node bin/scan.js ./some-skill-repo --fail-on high
 node bin/scan.js https://github.com/anthropics/skills/tree/main/skills/pdf
 ```
 
-LLM으로 설명된 행동과 실제 행동을 비교하려면 (Claude API 인증 필요: `ant auth login` 또는 `ANTHROPIC_API_KEY`):
+LLM으로 설명된 행동과 실제 행동을 비교하려면. 기본은 Claude Code `claude -p`를 구독 로그인으로 부르고(도구는 모두 끔), `--backend api`면 Anthropic API를 씁니다:
 
 ```bash
 node bin/extract.js https://github.com/anthropics/skills/tree/main/skills/pdf

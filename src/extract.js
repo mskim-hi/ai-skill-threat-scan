@@ -15,6 +15,8 @@
 // 출력은 JSON 스키마로 강제하며, 근거 검증이 지어낸 항목을 걸러낸다.
 'use strict';
 const crypto = require('crypto');
+const os = require('os');
+const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const B = require('./behaviors');
@@ -286,7 +288,7 @@ function cacheKey(o) {
 
 async function callModel(ctx, user) {
   const { model, effort, maxTokens, cacheDir } = ctx;
-  const key = cacheKey({ v: PROMPT_VERSION, model, effort, system: SYSTEM, user, rep: ctx.repeat || 0 });
+  const key = cacheKey({ v: PROMPT_VERSION, backend: ctx.backend || 'api', model, effort, system: SYSTEM, user, rep: ctx.repeat || 0 });
   const file = cacheDir && path.join(cacheDir, key.slice(0, 2), `${key}.json`);
   if (file && fs.existsSync(file)) return { ...JSON.parse(fs.readFileSync(file, 'utf8')), cached: true };
   if (ctx.dryRun) {
@@ -310,6 +312,15 @@ async function callModel(ctx, user) {
     return { dry: true, items: [], usage };
   }
   if (ctx.budget && ctx.budget.spent >= ctx.budget.max) throw new Error(`비용 상한 $${ctx.budget.max}에 도달해 멈춤`);
+  if (ctx.backend === 'cli') {
+    const out = await callCli(ctx, user);
+    if (ctx.budget) ctx.budget.spent += out.equivUsd || 0;
+    if (file && !out.error) {
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.writeFileSync(file, JSON.stringify(out));
+    }
+    return out;
+  }
 
   const stream = ctx.client.beta.messages.stream({
     model,
@@ -341,15 +352,84 @@ async function callModel(ctx, user) {
   return out;
 }
 
+// ---------------------------------------------------------------- Claude Code `claude -p` 백엔드
+// 구독 계정(claude.ai 로그인)으로 부른다. API 키가 환경에 있으면 API로 청구되므로 자식 프로세스에서 지운다.
+// 검사 대상 텍스트가 에이전트에게 명령하므로, 도구를 모두 끄고(--tools "") 설정·훅·MCP·세션 저장을 끄고
+// 빈 임시 폴더에서 실행한다. 구조화 출력 도구만 남는다.
+let cliDir = null;
+function callCli(ctx, user) {
+  if (!cliDir) cliDir = fs.mkdtempSync(path.join(os.tmpdir(), 'skillscan-cli-'));
+  const env = { ...process.env };
+  delete env.ANTHROPIC_API_KEY;
+  delete env.ANTHROPIC_AUTH_TOKEN;
+  const args = [
+    '-p',
+    '--output-format', 'json',
+    '--json-schema', JSON.stringify(apiSchema()),
+    '--model', ctx.model,
+    '--effort', ctx.effort,
+    '--system-prompt', SYSTEM,
+    '--tools', '',
+    '--strict-mcp-config',
+    '--restricted',
+    '--no-session-persistence',
+    '--permission-mode', 'dontAsk',
+  ];
+  return new Promise((resolve) => {
+    const child = spawn(ctx.claudeBin || 'claude', args, { cwd: cliDir, env, stdio: ['pipe', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    const timer = setTimeout(() => child.kill('SIGTERM'), ctx.cliTimeoutMs || 20 * 60_000);
+    child.stdout.on('data', (d) => (stdout += d));
+    child.stderr.on('data', (d) => (stderr += d));
+    child.on('error', (e) => {
+      clearTimeout(timer);
+      resolve({ items: [], error: `claude 실행 실패: ${e.message}` });
+    });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      let j;
+      try {
+        j = JSON.parse(stdout);
+      } catch {
+        return resolve({ items: [], error: `claude 종료 코드 ${code}: ${(stderr || stdout).slice(0, 300)}` });
+      }
+      const u = j.usage || {};
+      const out = {
+        model: Object.keys(j.modelUsage || {})[0] || ctx.model,
+        stop_reason: j.stop_reason,
+        usage: { input_tokens: u.input_tokens || 0, output_tokens: u.output_tokens || 0, cache_read_input_tokens: u.cache_read_input_tokens || 0, cache_creation_input_tokens: u.cache_creation_input_tokens || 0 },
+        turns: j.num_turns, denials: (j.permission_denials || []).map((d) => d.tool_name || String(d)),
+        equivUsd: j.total_cost_usd || 0, // API로 불렀다면 들었을 비용. 구독에서는 청구되지 않고 사용 한도에 잡힌다
+        items: [],
+      };
+      if (j.is_error || j.subtype !== 'success') {
+        out.error = `${j.subtype || 'error'}${j.api_error_status ? ` ${j.api_error_status}` : ''}: ${String(j.result || '').slice(0, 200)}`;
+        if (/limit|429|overloaded/i.test(out.error)) out.rateLimited = true;
+      } else if (j.stop_reason === 'refusal') out.refusal = {};
+      else if (j.structured_output && Array.isArray(j.structured_output.behaviors)) out.items = j.structured_output.behaviors;
+      else {
+        try {
+          out.items = JSON.parse(j.result).behaviors || [];
+        } catch (e) {
+          out.error = `JSON 파싱 실패: ${e.message}`;
+        }
+      }
+      resolve(out);
+    });
+    child.stdin.end(user.map((b) => b.text).join('\n\n'));
+  });
+}
+
 // ---------------------------------------------------------------- 본 함수
 async function analyzeArtifact(artifact, read, options = {}) {
   const ctx = { ...DEFAULTS, ...options };
   if (ctx.dryRun) ctx.dryCache = options.dryCache = options.dryCache || new Set(); // 여러 artifact에 걸쳐 캐시를 흉내 낸다
-  if (!ctx.client && !ctx.dryRun) {
+  if (!ctx.client && !ctx.dryRun && ctx.backend !== 'cli') {
     const Anthropic = require('@anthropic-ai/sdk');
     ctx.client = new (Anthropic.default || Anthropic)();
   }
-  const meta = { prompt: PROMPT_VERSION, model: ctx.model, effort: ctx.effort, calls: 0, cached: 0, usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, usd: 0, refusals: [], errors: [], dropped: [] };
+  const meta = { prompt: PROMPT_VERSION, backend: ctx.backend || 'api', model: ctx.model, effort: ctx.effort, calls: 0, cached: 0, usage: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }, usd: 0, refusals: [], errors: [], dropped: [] };
   const track = (r, kind) => {
     meta.calls++;
     if (r.cached) meta.cached++;
@@ -358,7 +438,9 @@ async function analyzeArtifact(artifact, read, options = {}) {
     meta.usage.output += u.output_tokens || 0;
     meta.usage.cacheRead += u.cache_read_input_tokens || 0;
     meta.usage.cacheWrite += u.cache_creation_input_tokens || 0;
-    if (!r.cached) meta.usd += cost(ctx.model, u);
+    if (!r.cached) meta.usd += ctx.backend === 'cli' ? r.equivUsd || 0 : cost(ctx.model, u);
+    if (r.rateLimited) meta.rateLimited = true;
+    if (r.denials && r.denials.length) (meta.toolDenials = meta.toolDenials || []).push(...r.denials);
     if (r.refusal) meta.refusals.push({ kind, ...r.refusal });
     if (r.error) meta.errors.push({ kind, error: r.error });
   };
